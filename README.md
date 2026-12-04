@@ -1,8 +1,8 @@
-# FanterFootbah Treasurer Room
+# FanterFootbah League Room
 
 [Open the league dashboard](https://dev1niscool.github.io/fanterfootbah-treasurer/)
 
-Choose a team to see its record, earnings, schedule, and locker. The league views cover dues, payouts, standings, trades, waivers, and playoffs. Team selection is saved on the device.
+Choose a team to see its record, earnings, schedule, and locker. The league views cover season prizes, standings, trades, waivers, and playoffs. Team selection is saved on the device.
 
 ## Trade standings
 
@@ -12,8 +12,8 @@ Each deal follows its players independently through the fantasy season. League-s
 
 ## Live data and backup
 
-ESPN supplies team identities, competition results, transactions, and player scores. Google Sheets supplies buy-ins, prizes, and treasurer payment checkmarks. The static site opens immediately from its committed snapshot, checks for live updates on entry and on return to the tab, and continues checking every 30 seconds while visible. Saved data is labeled in the dashboard.
+ESPN supplies team identities, competition results, transactions, and player scores. Earnings follow the league’s fixed prize rules. Regular-season wins earn $1.88 in odd weeks and $1.87 in even weeks. The playoff prizes are $180 for first, $60 for second, and $30 for third. The static site opens immediately from its committed snapshot, checks for live updates on entry and on return to the tab, and continues checking every 30 seconds while visible. Saved data is labeled in the dashboard.
 
 ## Development
 
-Serve the static site locally with `python3 -m http.server 4173 --directory site`. To check the scoring rules, run `npm test`. To validate both live sources, run `npm run validate-google-source`. To update the committed backup from validated data, run `npm run refresh-google-snapshot`. Pushing to `main` deploys the contents of `site/` to GitHub Pages.
+Serve the static site locally with `python3 -m http.server 4173 --directory site`. To check the scoring rules, run `npm test`. To validate ESPN data, run `npm run validate-data`. To update the committed backup from validated data, run `npm run refresh-data`. Pushing to `main` deploys the contents of `site/` to GitHub Pages.

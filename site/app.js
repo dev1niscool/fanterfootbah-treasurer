@@ -1,4 +1,4 @@
-import { loadGoogleSheetData } from "./data-source.js";
+import { loadLeagueData } from "./data-source.js";
 
 const DATA_URL = "./data/league.json";
 const UPDATE_CHECK_INTERVAL_MS = 30_000;
@@ -222,7 +222,6 @@ function earningsStandings() {
 function renderOverview() {
   const { finances, schedule, summary } = state.data;
   const decidedGames = schedule.filter((game) => game.winner || game.tied);
-  const paidPayouts = schedule.filter((game) => game.paid).length;
   const totalWinnings = summary.reduce((sum, team) => sum + team.totalEarnings, 0);
   const standings = earningsStandings();
 
@@ -266,7 +265,7 @@ function renderOverview() {
       icon: "🏆",
       kicker: "Most weekly wins",
       value: decidedGames.length ? winsLeader.team : "0 wins",
-      detail: decidedGames.length ? `${winsLeader.regularWins} cash-winning matchup${winsLeader.regularWins === 1 ? "" : "s"}` : "The first payout is up for grabs",
+      detail: decidedGames.length ? `${winsLeader.regularWins} cash-winning matchup${winsLeader.regularWins === 1 ? "" : "s"}` : "The first matchup prize is up for grabs",
     },
     {
       icon: "↔",
@@ -295,13 +294,13 @@ function renderOverview() {
   const metrics = [
     {
       icon: "$",
-      value: formatMoney(finances.leagueCashBalance),
-      label: "Cash currently in the league",
+      value: formatMoney(finances.totalPot),
+      label: "Season prize pool",
     },
     {
-      icon: "✓",
-      value: `${finances.teamsPaid} / ${finances.teamCount}`,
-      label: "Buy-ins marked paid",
+      icon: "↗",
+      value: formatMoney(totalWinnings),
+      label: "Season prizes earned",
     },
     {
       icon: "W",
@@ -311,9 +310,8 @@ function renderOverview() {
     },
     {
       icon: "↗",
-      value: formatMoney(finances.winningsOutstanding),
-      label: `${paidPayouts} payouts sent · ${formatMoney(totalWinnings)} earned`,
-      warning: finances.winningsOutstanding > 0,
+      value: formatPoints(summary.reduce((sum, team) => sum + team.pointsFor, 0)),
+      label: "Points scored across the league",
     },
   ];
   $("#overview-metrics").innerHTML = metrics
@@ -344,9 +342,6 @@ function renderTeamCards(query = "") {
               <div>
                 <div class="team-card-top">
                   ${teamAvatar(team)}
-                  <span class="status-badge${team.buyInPaid ? "" : " is-due"}">
-                    ${team.buyInPaid ? "Buy-in paid" : `${formatMoney(team.buyInOutstanding)} due`}
-                  </span>
                 </div>
                 <h3>${escapeHtml(team.team)}</h3>
                 ${team.team === state.activeTeam ? '<p class="team-code">You</p>' : ""}
@@ -631,21 +626,15 @@ function matchupTeam(team, winner, score, showScore) {
 function renderScheduleWeek(week) {
   const games = state.data.schedule.filter((game) => game.week === Number(week));
   const decided = games.filter((game) => game.winner || game.tied).length;
-  const paidPayouts = games.filter((game) => game.paid).length;
   const payout = games.reduce((sum, game) => sum + game.cashPayout, 0);
   $("#week-summary").innerHTML = `
     <span><strong>Week ${week}</strong> · ${decided} of ${games.length} results final</span>
-    <span>${formatMoney(payout)} earned · ${paidPayouts} payout${paidPayouts === 1 ? "" : "s"} paid</span>
+    <span>${formatMoney(payout)} in matchup prizes earned</span>
   `;
 
   $("#matchup-grid").innerHTML = games
     .map((game) => {
       const hasScore = game.winner || game.tied || game.awayScore > 0 || game.homeScore > 0;
-      const payoutStatus = game.winner
-        ? game.paid
-          ? `${formatMoney(game.amountPaid)} paid ✓`
-          : `${formatMoney(game.cashPayout)} not paid`
-        : "Pending result";
       return `
         <article class="matchup-card">
           <div class="matchup-card-header">
@@ -657,11 +646,7 @@ function renderScheduleWeek(week) {
             ${matchupTeam(game.homeTeam, game.winner, game.homeScore, hasScore)}
           </div>
           <div class="matchup-card-footer">
-            <span>${game.winner ? `${escapeHtml(game.winner)} won` : `${formatMoney(game.scheduledShare)} prize`}</span>
-            <span class="payout-status${game.paid ? " is-paid" : game.winner ? " is-due" : ""}">
-              <small>Treasurer payout</small>
-              <b>${payoutStatus}</b>
-            </span>
+            <span>${game.winner ? `${escapeHtml(game.winner)} earned ${formatMoney(game.cashPayout)}` : game.tied ? "No winner" : `${formatPreciseMoney(game.scheduledShare)} prize share`}</span>
           </div>
         </article>
       `;
@@ -728,7 +713,6 @@ function renderPlayoffs() {
               <span class="podium-place">${placement.place}</span>
               <div class="podium-team">
                 <strong>${escapeHtml(placement.team || "TBD")}</strong>
-                <small>${placement.paid ? "Prize paid" : placement.team ? "Payment pending" : "Awaiting finish"}</small>
               </div>
               <span class="podium-prize">${formatMoney(placement.prize)}</span>
             </div>
@@ -806,7 +790,7 @@ function renderPotSplit({ animate = false } = {}) {
           <span>${season.matchesPerWeek} winners</span><strong>${formatPreciseMoney(perWin)}</strong><small>Exact share per win</small>
         </div>
       </div>
-      <p class="rounding-note"><span aria-hidden="true">↳</span> Cash payouts alternate between <strong>$1.88</strong> and <strong>$1.87</strong> so all ${season.regularSeasonWeeks * season.matchesPerWeek} wins add up to exactly ${formatMoney(finances.regularSeasonPool)}.</p>
+      <p class="rounding-note"><span aria-hidden="true">↳</span> Matchup prizes alternate between <strong>$1.88</strong> and <strong>$1.87</strong> so all ${season.regularSeasonWeeks * season.matchesPerWeek} wins add up to exactly ${formatMoney(finances.regularSeasonPool)}.</p>
     </article>
   `;
 
@@ -837,11 +821,10 @@ function renderLockerForTeam(teamName) {
     const opponentScore = game.awayTeam === team.team ? game.homeScore : game.awayScore;
     return { ...game, opponent, result, teamScore, opponentScore };
   });
-  const paymentCopy = team.buyInPaid ? "Buy-in paid in full" : `${formatMoney(team.buyInOutstanding)} buy-in outstanding`;
   const earnings = displayEarnings(team);
   const trade = state.data.trades?.teamTotals?.find((row) => String(row.teamId) === String(team.espnTeamId));
   const buyInLine = state.includeBuyIn
-    ? `<div class="money-line"><span>Entry fee</span><strong>−${formatMoney(team.buyInDue)}</strong></div>`
+    ? `<div class="money-line"><span>Entry fee</span><strong>−${formatMoney(state.data.finances.buyInPerTeam)}</strong></div>`
     : "";
 
   results.innerHTML = `
@@ -849,7 +832,6 @@ function renderLockerForTeam(teamName) {
       <article class="profile-card">
         ${teamAvatar(team, "profile-avatar")}
         <h3>${escapeHtml(team.team)}</h3>
-        <span class="profile-status">${escapeHtml(paymentCopy)}</span>
         ${trade && state.data.trades.available ? `<p class="locker-trade-stat"><small>Trade net · ${tradeCount(trade.tradeCount)}</small><strong>${tradeValue(trade.net, true, " pts")}</strong><small>${savedTradeLabel()}</small></p>` : ""}
       </article>
       <div class="locker-stat-grid">
@@ -866,17 +848,7 @@ function renderLockerForTeam(teamName) {
         <article class="locker-stat">
           <span>${earningsLabel()}</span>
           <strong class="${moneyClass(earnings)}">${formatMoney(earnings)}</strong>
-          <small>${state.includeBuyIn ? `Earnings less the ${formatMoney(team.buyInDue)} entry fee` : "Buy-in excluded by default"}</small>
-        </article>
-        <article class="locker-stat">
-          <span>Winnings paid</span>
-          <strong>${formatMoney(team.winningsPaid)}</strong>
-          <small>Cash marked sent by the treasurer</small>
-        </article>
-        <article class="locker-stat">
-          <span>Still owed</span>
-          <strong>${formatMoney(team.outstandingWinnings)}</strong>
-          <small>Earned but not yet marked paid</small>
+          <small>${state.includeBuyIn ? `Earnings less the ${formatMoney(state.data.finances.buyInPerTeam)} entry fee` : "Buy-in excluded by default"}</small>
         </article>
         <article class="locker-stat">
           <span>Playoff seed</span>
@@ -887,7 +859,6 @@ function renderLockerForTeam(teamName) {
     </div>
     <div class="locker-bottom-grid">
       <article class="panel locker-panel">
-        <p class="panel-kicker">Your money trail</p>
         <h3>${state.includeBuyIn ? "Net earnings breakdown" : "Earnings breakdown"}</h3>
         <div class="money-breakdown">
           <div class="money-line"><span>Regular-season wins</span><strong>${formatMoney(team.regularSeasonEarnings)}</strong></div>
@@ -1033,7 +1004,7 @@ async function init() {
       state.data = validateData(await response.json());
     } catch (snapshotError) {
       console.warn("Saved snapshot unavailable. Loading from live sources.", snapshotError);
-      const live = await loadGoogleSheetData();
+      const live = await loadLeagueData();
       state.data = validateData(live.data);
       state.sourceSignature = live.signature;
       state.usingLiveData = true;
@@ -1070,7 +1041,7 @@ function startUpdateChecks() {
     if (checking || document.hidden) return;
     checking = true;
     try {
-      const latest = await loadGoogleSheetData();
+      const latest = await loadLeagueData();
       if (!state.usingLiveData || latest.signature !== state.sourceSignature) {
         if (!latest.data.meta.espnLive && state.data?.meta.espnLive) {
           throw new Error("Competition data unavailable. Keeping the last verified scores.");

@@ -665,34 +665,6 @@ td {
   height: 44px;
 }
 
-.status-badge {
-  display: inline-flex;
-  align-items: center;
-  min-height: 27px;
-  gap: 6px;
-  padding: 0 9px;
-  border-radius: 999px;
-  color: #23613f;
-  background: var(--mint);
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.status-badge::before {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  content: "";
-}
-
-.status-badge.is-due {
-  color: #92550c;
-  background: var(--gold-soft);
-}
-
 .team-card h3 {
   margin: 19px 0 4px;
   font-size: 17px;
@@ -874,10 +846,6 @@ td {
   color: var(--ink-soft);
   font-size: 10px;
   font-weight: 750;
-}
-
-.matchup-card-footer .paid-copy {
-  color: var(--green);
 }
 
 .playoff-layout {
@@ -1161,23 +1129,6 @@ td {
   color: rgba(255, 255, 255, 0.65);
 }
 
-.profile-status {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  min-height: 30px;
-  margin-top: 28px;
-  padding: 0 10px;
-  border-radius: 999px;
-  color: white;
-  background: rgba(0, 0, 0, 0.16);
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .locker-stat-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1414,7 +1365,7 @@ footer p {
 
   .site-header::after {
     color: var(--ink-soft);
-    content: "Treasurer Room";
+    content: "League Room";
     font-size: 10px;
     font-weight: 900;
     letter-spacing: 0.1em;
@@ -1930,42 +1881,6 @@ tr.is-you td {
 body.is-signing-in .buyin-toggle {
   pointer-events: none;
   opacity: 0;
-}
-
-.matchup-card-footer {
-  min-height: 52px;
-}
-
-.payout-status {
-  display: grid;
-  gap: 2px;
-  text-align: right;
-}
-
-.payout-status small,
-.payout-status b {
-  display: block;
-}
-
-.payout-status small {
-  color: #849087;
-  font-size: 7px;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.payout-status b {
-  color: var(--ink-soft);
-  font-size: 9px;
-}
-
-.payout-status.is-paid b {
-  color: var(--green);
-}
-
-.payout-status.is-due b {
-  color: var(--red);
 }
 
 .pot-overview-grid {

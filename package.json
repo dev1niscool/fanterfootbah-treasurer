@@ -5,14 +5,8 @@
   "type": "module",
   "packageManager": "pnpm@11.19.0",
   "scripts": {
-    "refresh-data": "node scripts/validate-google-source.mjs --write",
-    "refresh-data:local": "node scripts/refresh-data.mjs --workbook /Users/devin/Downloads/Fantasy_Football_Treasurer_Tracker_v4.xlsx",
-    "refresh-google-snapshot": "node scripts/validate-google-source.mjs --write",
-    "validate-google-source": "node scripts/validate-google-source.mjs",
+    "validate-data": "node scripts/validate-data.mjs",
+    "refresh-data": "node scripts/validate-data.mjs --write",
     "test": "node --test"
-  },
-  "dependencies": {
-    "playwright": "^1.55.0",
-    "xlsx": "^0.18.5"
   }
 }
