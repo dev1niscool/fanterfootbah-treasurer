@@ -4,7 +4,7 @@ The league dashboard is a static site built from the `site/` directory. Producti
 
 ## League settings
 
-The dashboard uses the 2026 ESPN football league, ID 635040019. The league’s fixed $30 entry and 16 teams produce a $480 prize pool. Regular-season wins share $210. The championship bracket awards $180, $60, and $30 to the top three finishers. Earnings show the value of results and can optionally include the entry fee. The commissioner handles settlement outside the dashboard.
+The dashboard uses the 2026 ESPN football league, ID 635040019. The league’s fixed $30 entry and 16 teams produce a $480 prize pool. Regular-season wins share $210. The championship bracket awards $180, $60, and $30 to the top three finishers. Earnings are the sum of regular-season and playoff prizes. The entry fee funds the pot and is excluded from all earnings. The commissioner handles settlement outside the dashboard.
 
 ## Display and refresh behavior
 

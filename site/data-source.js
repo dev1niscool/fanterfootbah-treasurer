@@ -216,7 +216,6 @@ export function buildLeagueData(espn) {
       ...team, gamesPlayed: played.length, regularWins: won.length, regularTies,
       regularLosses: played.length - won.length - regularTies,
       regularSeasonEarnings, finalPlace: placement?.place ?? null, playoffPrize, totalEarnings,
-      netAfterBuyIn: roundPoints(totalEarnings - ENTRY_FEE),
     };
   });
   return {

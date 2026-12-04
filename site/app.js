@@ -11,7 +11,6 @@ const state = {
   selectedWeek: null,
   sourceSignature: null,
   usingLiveData: false,
-  includeBuyIn: false,
 };
 
 const money = new Intl.NumberFormat("en-US", {
@@ -96,14 +95,6 @@ function moneyClass(value) {
   if (value > 0) return "money-positive";
   if (value < 0) return "money-negative";
   return "";
-}
-
-function displayEarnings(team) {
-  return state.includeBuyIn ? team.netAfterBuyIn : team.totalEarnings;
-}
-
-function earningsLabel() {
-  return state.includeBuyIn ? "After buy-in" : "Earnings";
 }
 
 function recordFor(team) {
@@ -201,9 +192,8 @@ function renderQuickStrip() {
   $("#welcome-team-name").textContent = team.team;
   $("#welcome-team-summary").textContent = team.playoffSeed ? `Seed #${team.playoffSeed} · ${state.data.season.label} season` : `${state.data.season.label} season`;
   $("#welcome-record").textContent = recordFor(team);
-  $("#welcome-earnings-label").textContent = earningsLabel();
-  $("#welcome-earnings").textContent = formatMoney(displayEarnings(team));
-  $("#welcome-earnings").className = moneyClass(displayEarnings(team));
+  $("#welcome-earnings").textContent = formatMoney(team.totalEarnings);
+  $("#welcome-earnings").className = moneyClass(team.totalEarnings);
   $("#welcome-points").textContent = formatPoints(team.pointsFor);
   $("#header-team-logo").innerHTML = teamLogoContents(team, { eager: true });
   $("#header-team-name").textContent = team.team;
@@ -212,7 +202,7 @@ function renderQuickStrip() {
 function earningsStandings() {
   return [...state.data.summary].sort(
     (a, b) =>
-      displayEarnings(b) - displayEarnings(a) ||
+      b.totalEarnings - a.totalEarnings ||
       b.regularWins - a.regularWins ||
       b.pointsFor - a.pointsFor ||
       a.team.localeCompare(b.team),
@@ -225,11 +215,10 @@ function renderOverview() {
   const totalWinnings = summary.reduce((sum, team) => sum + team.totalEarnings, 0);
   const standings = earningsStandings();
 
-  $("#leaderboard-money-heading").textContent = earningsLabel();
   $("#leaderboard-body").innerHTML = standings
     .slice(0, 6)
     .map((team, index) => {
-      const earnings = displayEarnings(team);
+      const earnings = team.totalEarnings;
       return `
         <tr${team.team === state.activeTeam ? ' class="is-you"' : ""}>
           <td><span class="rank${index < 3 ? " is-top" : ""}">${index + 1}</span></td>
@@ -249,8 +238,8 @@ function renderOverview() {
 
   const pointsLeader = [...summary].sort((a, b) => b.pointsFor - a.pointsFor || a.team.localeCompare(b.team))[0];
   const winsLeader = [...summary].sort((a, b) => b.regularWins - a.regularWins || b.pointsFor - a.pointsFor)[0];
-  const leaderValue = displayEarnings(standings[0]);
-  const secondValue = displayEarnings(standings[1]);
+  const leaderValue = standings[0].totalEarnings;
+  const secondValue = standings[1].totalEarnings;
   const margin = leaderValue - secondValue;
   const teamRank = standings.findIndex((team) => team.team === state.activeTeam) + 1;
   const competitionStarted = decidedGames.length > 0 || summary.some((team) => team.pointsFor > 0);
@@ -271,13 +260,13 @@ function renderOverview() {
       icon: "↔",
       kicker: "Cash race",
       value: margin === 0 ? "Dead heat" : `${formatMoney(margin)} margin`,
-      detail: margin === 0 ? `${standings.filter((team) => displayEarnings(team) === leaderValue).length} teams tied at ${formatMoney(leaderValue)}` : `${standings[0].team} leads ${standings[1].team}`,
+      detail: margin === 0 ? `${standings.filter((team) => team.totalEarnings === leaderValue).length} teams tied at ${formatMoney(leaderValue)}` : `${standings[0].team} leads ${standings[1].team}`,
     },
     {
       icon: "✦",
       kicker: "Your money rank",
       value: teamRank ? `#${teamRank}` : "—",
-      detail: teamRank ? `${state.activeTeam} · ${formatMoney(displayEarnings(standings[teamRank - 1]))}` : "Choose your team",
+      detail: teamRank ? `${state.activeTeam} · ${formatMoney(standings[teamRank - 1].totalEarnings)}` : "Choose your team",
     },
   ];
   $("#fun-stats").innerHTML = funStats
@@ -336,7 +325,7 @@ function renderTeamCards(query = "") {
   $("#team-grid").innerHTML = teams.length
     ? teams
         .map((team) => {
-          const earnings = displayEarnings(team);
+          const earnings = team.totalEarnings;
           return `
             <article class="team-card${team.team === state.activeTeam ? " is-you" : ""}">
               <div>
@@ -349,7 +338,7 @@ function renderTeamCards(query = "") {
               <div class="team-card-stats">
                 <div><span>Record</span><b>${recordFor(team)}</b></div>
                 <div><span>League pts</span><b>${formatPoints(team.pointsFor)}</b></div>
-                <div><span>${earningsLabel()}</span><b class="${moneyClass(earnings)}">${formatMoney(earnings)}</b></div>
+                <div><span>Earnings</span><b class="${moneyClass(earnings)}">${formatMoney(earnings)}</b></div>
               </div>
             </article>
           `;
@@ -821,11 +810,8 @@ function renderLockerForTeam(teamName) {
     const opponentScore = game.awayTeam === team.team ? game.homeScore : game.awayScore;
     return { ...game, opponent, result, teamScore, opponentScore };
   });
-  const earnings = displayEarnings(team);
+  const earnings = team.totalEarnings;
   const trade = state.data.trades?.teamTotals?.find((row) => String(row.teamId) === String(team.espnTeamId));
-  const buyInLine = state.includeBuyIn
-    ? `<div class="money-line"><span>Entry fee</span><strong>−${formatMoney(state.data.finances.buyInPerTeam)}</strong></div>`
-    : "";
 
   results.innerHTML = `
     <div class="locker-profile">
@@ -846,9 +832,8 @@ function renderLockerForTeam(teamName) {
           <small>${formatPoints(team.pointsAgainst)} points against</small>
         </article>
         <article class="locker-stat">
-          <span>${earningsLabel()}</span>
+          <span>Earnings</span>
           <strong class="${moneyClass(earnings)}">${formatMoney(earnings)}</strong>
-          <small>${state.includeBuyIn ? `Earnings less the ${formatMoney(state.data.finances.buyInPerTeam)} entry fee` : "Buy-in excluded by default"}</small>
         </article>
         <article class="locker-stat">
           <span>Playoff seed</span>
@@ -859,12 +844,11 @@ function renderLockerForTeam(teamName) {
     </div>
     <div class="locker-bottom-grid">
       <article class="panel locker-panel">
-        <h3>${state.includeBuyIn ? "Net earnings breakdown" : "Earnings breakdown"}</h3>
+        <h3>Earnings breakdown</h3>
         <div class="money-breakdown">
           <div class="money-line"><span>Regular-season wins</span><strong>${formatMoney(team.regularSeasonEarnings)}</strong></div>
           <div class="money-line"><span>Playoff prize</span><strong>${formatMoney(team.playoffPrize)}</strong></div>
-          ${buyInLine}
-          <div class="money-line"><span>${earningsLabel()}</span><strong class="${moneyClass(earnings)}">${formatMoney(earnings)}</strong></div>
+          <div class="money-line"><span>Earnings</span><strong class="${moneyClass(earnings)}">${formatMoney(earnings)}</strong></div>
         </div>
       </article>
       <article class="panel locker-panel">
@@ -979,12 +963,6 @@ function setupControls() {
     if (event.key === "Enter" && event.target.value) $("#enter-dashboard").click();
   });
   $("#switch-team").addEventListener("click", () => showWelcomeGate({ switcher: true }));
-  $("#include-buyin-toggle").addEventListener("change", (event) => {
-    state.includeBuyIn = event.target.checked;
-    $("#buyin-mode-label").textContent = state.includeBuyIn ? "Buy-in included" : "Buy-in excluded";
-    renderPersonalizedViews();
-    showToast(state.includeBuyIn ? "Buy-in is now included in earnings." : "Buy-in removed. Earnings start at $0.");
-  });
 }
 
 function validateData(data) {

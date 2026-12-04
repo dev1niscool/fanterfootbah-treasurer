@@ -1446,8 +1446,7 @@ body.is-signing-in {
   overflow: hidden;
 }
 
-body.is-booting .page-shell,
-body.is-booting .buyin-toggle {
+body.is-booting .page-shell {
   visibility: hidden;
 }
 
@@ -1799,88 +1798,6 @@ tr.is-you td {
   border-color: rgba(20, 36, 28, 0.14);
   color: var(--ink);
   background: #f7f5ee;
-}
-
-.buyin-toggle {
-  position: fixed;
-  z-index: 120;
-  bottom: max(22px, calc(env(safe-area-inset-bottom) + 12px));
-  left: max(18px, env(safe-area-inset-left));
-  display: inline-flex;
-  align-items: center;
-  min-height: 42px;
-  gap: 8px;
-  padding: 5px 11px 5px 5px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 13px;
-  color: white;
-  background: rgba(16, 33, 25, 0.96);
-  box-shadow: 0 12px 34px rgba(16, 33, 25, 0.28);
-  cursor: pointer;
-  backdrop-filter: blur(14px);
-  transition: transform 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
-}
-
-.buyin-toggle:hover {
-  box-shadow: 0 15px 40px rgba(16, 33, 25, 0.34);
-  transform: translateY(-2px);
-}
-
-.buyin-toggle[hidden] {
-  display: none;
-}
-
-.buyin-toggle input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
-.toggle-box {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 9px;
-  color: transparent;
-  background: rgba(255, 255, 255, 0.1);
-  transition: color 150ms ease, background 150ms ease;
-}
-
-.buyin-toggle input:checked + .toggle-box {
-  border-color: var(--green);
-  color: white;
-  background: var(--green);
-}
-
-.buyin-toggle input:focus-visible + .toggle-box {
-  outline: 3px solid rgba(47, 125, 82, 0.35);
-  outline-offset: 3px;
-}
-
-.buyin-toggle-copy {
-  display: grid;
-  line-height: 1.08;
-}
-
-.buyin-toggle-copy strong {
-  font-size: 10px;
-}
-
-.buyin-toggle-copy small {
-  margin-top: 3px;
-  color: rgba(255, 255, 255, 0.56);
-  font-size: 7px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-body.is-signing-in .buyin-toggle {
-  pointer-events: none;
-  opacity: 0;
 }
 
 .pot-overview-grid {
@@ -2885,16 +2802,6 @@ body.is-signing-in .buyin-toggle {
     overflow-wrap: anywhere;
   }
 
-  .buyin-toggle {
-    right: auto;
-    bottom: max(10px, calc(env(safe-area-inset-bottom) + 8px));
-    left: 10px;
-  }
-
-  .toast {
-    bottom: 76px;
-  }
-
   .pot-total-panel {
     grid-template-columns: 1fr;
     padding: 18px;
@@ -3257,8 +3164,6 @@ body.is-signing-in .buyin-toggle {
 }
 .team-cell { min-width: 0; }
 .team-card h3, .matchup-team strong, .bracket-round > h3 { overflow-wrap: anywhere; }
-.buyin-toggle { border-radius: 6px; background: var(--ink); }
-.buyin-toggle-copy small { color: #d7d9dc; }
 footer { border-top: 2px solid var(--ink); }
 /* Carry the same hierarchy into scorecards, the bracket, and the ledger. */
 .team-card h3, .profile-card h3, .bracket-round-heading strong,

@@ -87,7 +87,7 @@
               <span>Record</span><strong id="welcome-record">0–0</strong>
             </button>
             <button class="quick-stat" type="button" data-jump-tab="my-locker">
-              <span id="welcome-earnings-label">Earnings</span><strong id="welcome-earnings">$0</strong>
+              <span>Earnings</span><strong id="welcome-earnings">$0</strong>
             </button>
             <button class="quick-stat" type="button" data-jump-tab="teams">
               <span>League points</span><strong id="welcome-points">0.0</strong>
@@ -152,7 +152,7 @@
                         <th scope="col">Team</th>
                         <th scope="col">Wins</th>
                         <th scope="col">League pts</th>
-                        <th scope="col" id="leaderboard-money-heading">Earnings</th>
+                        <th scope="col">Earnings</th>
                       </tr>
                     </thead>
                     <tbody id="leaderboard-body"></tbody>
@@ -334,15 +334,6 @@
         <p id="footer-sync">Connecting to live league data.</p>
       </footer>
     </div>
-
-    <label class="buyin-toggle" title="Subtract the $30 entry fee from earnings everywhere">
-      <input id="include-buyin-toggle" type="checkbox" />
-      <span class="toggle-box" aria-hidden="true">✓</span>
-      <span class="buyin-toggle-copy">
-        <strong id="buyin-mode-label">Buy-in excluded</strong>
-        <small>Show net earnings</small>
-      </span>
-    </label>
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
     <script type="module" src="./app.js"></script>

@@ -4,7 +4,7 @@
     "syncMode": "live-espn",
     "espnLive": true,
     "schemaVersion": 7,
-    "syncedAt": "2026-12-04T07:38:39.097Z"
+    "syncedAt": "2026-12-04T07:40:23.075Z"
   },
   "season": {
     "label": "2026",
@@ -2430,8 +2430,7 @@
       "regularSeasonEarnings": 13.14,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 13.14,
-      "netAfterBuyIn": -16.86
+      "totalEarnings": 13.14
     },
     {
       "espnTeamId": 2,
@@ -2455,8 +2454,7 @@
       "regularSeasonEarnings": 16.87,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 16.87,
-      "netAfterBuyIn": -13.13
+      "totalEarnings": 16.87
     },
     {
       "espnTeamId": 3,
@@ -2480,8 +2478,7 @@
       "regularSeasonEarnings": 11.24,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 11.24,
-      "netAfterBuyIn": -18.76
+      "totalEarnings": 11.24
     },
     {
       "espnTeamId": 4,
@@ -2505,8 +2502,7 @@
       "regularSeasonEarnings": 9.37,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 9.37,
-      "netAfterBuyIn": -20.63
+      "totalEarnings": 9.37
     },
     {
       "espnTeamId": 5,
@@ -2530,8 +2526,7 @@
       "regularSeasonEarnings": 18.75,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 18.75,
-      "netAfterBuyIn": -11.25
+      "totalEarnings": 18.75
     },
     {
       "espnTeamId": 6,
@@ -2555,8 +2550,7 @@
       "regularSeasonEarnings": 7.5,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 7.5,
-      "netAfterBuyIn": -22.5
+      "totalEarnings": 7.5
     },
     {
       "espnTeamId": 7,
@@ -2580,8 +2574,7 @@
       "regularSeasonEarnings": 11.25,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 11.25,
-      "netAfterBuyIn": -18.75
+      "totalEarnings": 11.25
     },
     {
       "espnTeamId": 8,
@@ -2605,8 +2598,7 @@
       "regularSeasonEarnings": 1.87,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 1.87,
-      "netAfterBuyIn": -28.13
+      "totalEarnings": 1.87
     },
     {
       "espnTeamId": 9,
@@ -2630,8 +2622,7 @@
       "regularSeasonEarnings": 9.38,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 9.38,
-      "netAfterBuyIn": -20.62
+      "totalEarnings": 9.38
     },
     {
       "espnTeamId": 10,
@@ -2655,8 +2646,7 @@
       "regularSeasonEarnings": 11.26,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 11.26,
-      "netAfterBuyIn": -18.74
+      "totalEarnings": 11.26
     },
     {
       "espnTeamId": 11,
@@ -2680,8 +2670,7 @@
       "regularSeasonEarnings": 11.25,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 11.25,
-      "netAfterBuyIn": -18.75
+      "totalEarnings": 11.25
     },
     {
       "espnTeamId": 12,
@@ -2705,8 +2694,7 @@
       "regularSeasonEarnings": 11.25,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 11.25,
-      "netAfterBuyIn": -18.75
+      "totalEarnings": 11.25
     },
     {
       "espnTeamId": 13,
@@ -2730,8 +2718,7 @@
       "regularSeasonEarnings": 15,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 15,
-      "netAfterBuyIn": -15
+      "totalEarnings": 15
     },
     {
       "espnTeamId": 14,
@@ -2755,8 +2742,7 @@
       "regularSeasonEarnings": 11.25,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 11.25,
-      "netAfterBuyIn": -18.75
+      "totalEarnings": 11.25
     },
     {
       "espnTeamId": 15,
@@ -2780,8 +2766,7 @@
       "regularSeasonEarnings": 13.12,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 13.12,
-      "netAfterBuyIn": -16.88
+      "totalEarnings": 13.12
     },
     {
       "espnTeamId": 16,
@@ -2805,8 +2790,7 @@
       "regularSeasonEarnings": 7.5,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 7.5,
-      "netAfterBuyIn": -22.5
+      "totalEarnings": 7.5
     }
   ],
   "playoffs": {
