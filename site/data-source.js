@@ -1,3 +1,6 @@
+import { loadTradeLedger, unavailableTrades } from "./trade-source.js";
+
+import { loadSeasonWireTransactions } from "./waiver-source.js";
 export const GOOGLE_SHEET_ID = "1NtRDgw3Jzo5HtB4zU-lnx5niiFDKfPLJww4ToEjqsHg";
 export const ESPN_API_URL =
   "https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leagues/635040019?view=mTeam&view=mMatchup&view=mStandings&view=mSettings&view=mTransactions2";
@@ -134,7 +137,7 @@ function canonicalTeamMap(googleData, espnData) {
   const googleBySlot = new Map(googleData.teams.map((team) => [team.slotId, team]));
   const wireAddsByTeam = new Map();
   (espnData?.transactions || [])
-    .filter((transaction) => ["WAIVER", "FREEAGENT"].includes(transaction.type))
+    .filter((transaction) => transaction.status === "EXECUTED" && ["WAIVER", "FREEAGENT"].includes(transaction.type))
     .forEach((transaction) => {
       const teamId = asNumber(transaction.teamId);
       if (teamId <= 0) return;
@@ -336,9 +339,10 @@ export function mergeEspnData(googleData, espnData = null) {
       waiverDataAvailable,
       syncMode: espnData ? "live-google-sheets-and-espn" : "live-google-sheets-espn-fallback",
       syncedAt: new Date().toISOString(),
-      schemaVersion: 5,
+      schemaVersion: 6,
     },
     teams: teams.map(({ oldTeam, abbreviation: _privateAbbreviation, ...team }) => team),
+    trades: espnData?.tradeLedger ?? unavailableTrades(),
     waivers: {
       source: "espn",
       available: waiverDataAvailable,
@@ -386,6 +390,15 @@ export async function loadEspnLeagueData() {
     if (!Array.isArray(data.teams) || !Array.isArray(data.schedule) || !Array.isArray(data.transactions)) {
       throw new Error("ESPN returned incomplete league data.");
     }
+    const [transactions, tradeLedger] = await Promise.all([
+      loadSeasonWireTransactions(data, { url: ESPN_API_URL, filter: ESPN_API_FILTER }).catch((error) => {
+        console.warn("Season waiver history is unavailable.", error);
+        return null;
+      }),
+      loadTradeLedger(ESPN_API_URL, data),
+    ]);
+    data.transactions = transactions;
+    data.tradeLedger = tradeLedger;
     return data;
   } finally {
     clearTimeout(timeout);
@@ -670,6 +683,7 @@ export async function loadGoogleSheetData() {
           teams: espnResult.teams,
           schedule: espnResult.schedule,
           transactions: espnResult.transactions,
+          trades: espnResult.tradeLedger,
         }),
       )
     : "espn-fallback";

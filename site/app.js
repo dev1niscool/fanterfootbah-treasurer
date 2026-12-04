@@ -8,6 +8,7 @@ const state = {
   data: null,
   activeTab: "overview",
   activeTeam: "",
+  selectedWeek: null,
   sourceSignature: null,
   usingLiveData: false,
   includeBuyIn: false,
@@ -75,7 +76,7 @@ function teamForName(teamName) {
 
 function teamLogoContents(team, { eager = false } = {}) {
   const name = team?.team || "FanterFootbah";
-  const fallback = `<span class="avatar-fallback">${initials(name)}</span>`;
+  const fallback = `<span class="avatar-fallback">${escapeHtml(initials(name))}</span>`;
   if (!team?.logo) return fallback;
   const customClass = team.logoType?.includes("CUSTOM") ? " is-custom" : "";
   return `${fallback}<img class="team-avatar-image${customClass}" src="${escapeHtml(team.logo)}" alt="" ${
@@ -122,8 +123,7 @@ function showToast(message) {
 }
 
 function setTab(tabName, { updateHash = true, focus = false } = {}) {
-  const validTab = `#tab-${tabName}`;
-  const resolvedTab = $(validTab) ? tabName : "overview";
+  const resolvedTab = $$("[data-tab]").some((button) => button.dataset.tab === tabName) ? tabName : "overview";
   state.activeTab = resolvedTab;
 
   $$("[data-tab]").forEach((button) => {
@@ -164,8 +164,9 @@ function setupTabs() {
 
   $$("[data-jump-tab]").forEach((button) => {
     button.addEventListener("click", () => {
-      setTab(button.dataset.jumpTab);
-      $(".tab-rail").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTab(button.dataset.jumpTab, { focus: true });
+      const motion = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+      $(".tab-rail").scrollIntoView({ behavior: motion, block: "start" });
     });
   });
 
@@ -198,7 +199,7 @@ function renderQuickStrip() {
   const team = state.data.summary.find((entry) => entry.team === state.activeTeam);
   if (!team) return;
   $("#welcome-team-name").textContent = team.team;
-  $("#welcome-team-summary").textContent = "Your 2026 dashboard is ready.";
+  $("#welcome-team-summary").textContent = team.playoffSeed ? `Seed #${team.playoffSeed} · ${state.data.season.label} season` : `${state.data.season.label} season`;
   $("#welcome-record").textContent = recordFor(team);
   $("#welcome-earnings-label").textContent = earningsLabel();
   $("#welcome-earnings").textContent = formatMoney(displayEarnings(team));
@@ -271,7 +272,7 @@ function renderOverview() {
       icon: "↔",
       kicker: "Cash race",
       value: margin === 0 ? "Dead heat" : `${formatMoney(margin)} margin`,
-      detail: margin === 0 ? `${summary.length} teams tied at ${formatMoney(leaderValue)}` : `${standings[0].team} leads ${standings[1].team}`,
+      detail: margin === 0 ? `${standings.filter((team) => displayEarnings(team) === leaderValue).length} teams tied at ${formatMoney(leaderValue)}` : `${standings[0].team} leads ${standings[1].team}`,
     },
     {
       icon: "✦",
@@ -360,6 +361,124 @@ function renderTeamCards(query = "") {
         })
         .join("")
     : '<div class="no-results">No team matches that search.</div>';
+}
+
+const tradePoints = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+const signedTradePoints = new Intl.NumberFormat("en-US", { signDisplay: "exceptZero", maximumFractionDigits: 2 });
+
+function tradeCount(count) {
+  return `${count} trade${count === 1 ? "" : "s"}`;
+}
+
+function tradeValue(points, signed = false, unit = "") {
+  if (!Number.isFinite(points)) return '<span class="trade-pending">Pending</span>';
+  const formatter = signed ? signedTradePoints : tradePoints;
+  const color = signed ? moneyClass(points) : "";
+  return `<span class="trade-value ${color}">${formatter.format(points)}${unit}</span>`;
+}
+
+function savedTradeLabel() {
+  const timestamp = state.data.trades?.savedAt || (!state.usingLiveData && state.data.meta?.syncedAt);
+  if (!timestamp) return "";
+  const saved = new Date(timestamp);
+  return Number.isFinite(saved.getTime()) ? `Saved ${dateTime.format(saved)}` : "Saved trade data";
+}
+
+function renderTrades() {
+  const content = $("#trade-content");
+  const ledger = state.data.trades;
+  const leader = $("#overview-trade-leader");
+  $("#overview-trade-date").textContent = ledger?.available ? savedTradeLabel() : "";
+  if (!ledger?.available) {
+    leader.textContent = "Trade history unavailable";
+    content.innerHTML = '<div class="panel trade-empty"><h3>Trade history unavailable</h3><p>Checking again with the next league update.</p></div>';
+    return;
+  }
+  const saved = savedTradeLabel();
+  const savedNotice = saved ? `<p class="trade-saved">${saved} · Checking for updates</p>` : "";
+  if (!ledger.deals.length) {
+    leader.textContent = "No completed trades yet";
+    content.innerHTML = `${savedNotice}<div class="panel trade-empty"><h3>No completed trades yet</h3><p>The first completed deal will start the season leaderboard.</p></div>`;
+    return;
+  }
+
+  const teams = new Map(state.data.summary.map((team) => [String(team.espnTeamId), team]));
+  const teamName = (id) => teams.get(String(id))?.team || `Team ${id}`;
+  const participants = ledger.teamTotals.filter((row) => row.tradeCount > 0).sort((a, b) => {
+    if (Number.isFinite(a.net) !== Number.isFinite(b.net)) return Number.isFinite(a.net) ? -1 : 1;
+    return (b.net - a.net) || teamName(a.teamId).localeCompare(teamName(b.teamId));
+  });
+  if (participants.some((row) => !Number.isFinite(row.net))) {
+    leader.textContent = "Player scores pending";
+  } else {
+    const best = participants[0];
+    const tied = participants.filter((row) => row.net === best.net).length;
+    const label = tied > 1 ? `${tied} teams tied` : teamName(best.teamId);
+    leader.innerHTML = `${escapeHtml(label)} <b>${tradeValue(best.net, true, " pts")}</b>`;
+  }
+  let rank = 0;
+  const rankings = participants.map((row, i) => {
+    if (i === 0 || row.net !== participants[i - 1].net) rank = i + 1;
+    const team = teams.get(String(row.teamId));
+    const name = teamName(row.teamId);
+    return `
+      <li class="trade-ranking">
+        <span class="trade-rank">${Number.isFinite(row.net) ? rank : "—"}</span>
+        ${teamAvatar(team || {team: name})}
+        <div class="trade-team-name">
+          <strong>${escapeHtml(name)}</strong>
+          <small>${name === state.activeTeam ? "Your team · " : ""}${tradeCount(row.tradeCount)}</small>
+        </div>
+        <b class="trade-net">${tradeValue(row.net, true)}</b>
+      </li>`;
+  }).join("");
+  const openDeals = new Set($$("[data-deal][open]", content).map((deal) => deal.dataset.deal));
+  const focusedDeal = document.activeElement?.closest("[data-deal]")?.dataset.deal;
+  const deals = ledger.deals.map((deal) => {
+    const date = new Date(deal.completedAt);
+    const processed = dateTime.format(date);
+    const sides = deal.sides.map((side) => {
+      const players = deal.moves.filter((move) => String(move.toTeamId) === String(side.teamId)).map((move) => `
+        <li>
+          <div><strong>${escapeHtml(move.playerName)}</strong><small>From ${escapeHtml(teamName(move.fromTeamId))}</small></div>
+          <b>${tradeValue(move.points, false, " pts")}</b>
+        </li>`).join("");
+      return `
+        <section class="trade-side">
+          <h4>${escapeHtml(teamName(side.teamId))}</h4>
+          ${players ? `<ul class="trade-players" aria-label="Players received">${players}</ul>` : '<p class="trade-note">No players received.</p>'}
+          <dl class="trade-side-totals">
+            <div><dt>Received</dt><dd>${tradeValue(side.received)}</dd></div>
+            <div><dt>Sent</dt><dd>${tradeValue(side.sent)}</dd></div>
+            <div><dt>Net pts</dt><dd>${tradeValue(side.net, true)}</dd></div>
+          </dl>
+        </section>`;
+    }).join("");
+    return `
+      <details class="trade-deal" data-deal="${escapeHtml(deal.id)}"${openDeals.has(String(deal.id)) ? " open" : ""}>
+        <summary>
+          <span><time datetime="${date.toISOString()}">${processed}</time>
+          <strong>${deal.sides.map((side) => escapeHtml(teamName(side.teamId))).join(' <span class="trade-exchange">↔</span> ')}</strong></span>
+        </summary>
+        ${sides}
+      </details>`;
+  }).join("");
+  const quiet = ledger.teamTotals.length - participants.length;
+  content.innerHTML = `
+    ${savedNotice}
+    <div class="trade-layout">
+      <article class="panel trade-panel">
+        <div class="panel-heading"><h3>Team standings</h3><span class="trade-column-label">Net pts</span></div>
+        <ol class="trade-rankings" aria-label="Teams ranked by net points">${rankings}</ol>
+        ${quiet ? `<p class="trade-note">${quiet} team${quiet === 1 ? " has" : "s have"} made no trades.</p>` : ""}
+      </article>
+      <article class="panel trade-panel">
+        <div class="panel-heading"><h3>Completed deals</h3><span class="trade-column-label">${tradeCount(ledger.deals.length)}</span></div>
+        ${deals}
+      </article>
+    </div>
+    ${participants.some((row) => !Number.isFinite(row.net)) ? '<p class="trade-note">Pending totals need additional player scoring data.</p>' : ""}`;
+  if (focusedDeal) $$("[data-deal]", content).find((deal) => deal.dataset.deal === focusedDeal)?.querySelector("summary").focus({ preventScroll: true });
 }
 
 function renderHistoricalWaivers() {
@@ -555,8 +674,7 @@ function renderSchedule() {
   const firstIncompleteWeek = weeks.find((week) =>
     state.data.schedule.some((game) => game.week === week && !game.winner && !game.tied),
   );
-  const currentSelection = Number($("#week-select").value);
-  const initialWeek = weeks.includes(currentSelection) ? currentSelection : firstIncompleteWeek || weeks.at(-1) || 1;
+  const initialWeek = weeks.includes(state.selectedWeek) ? state.selectedWeek : firstIncompleteWeek || weeks.at(-1) || 1;
   $("#week-select").innerHTML = weeks.map((week) => `<option value="${week}">Week ${week}</option>`).join("");
   $("#week-select").value = String(initialWeek);
   renderScheduleWeek(initialWeek);
@@ -721,6 +839,7 @@ function renderLockerForTeam(teamName) {
   });
   const paymentCopy = team.buyInPaid ? "Buy-in paid in full" : `${formatMoney(team.buyInOutstanding)} buy-in outstanding`;
   const earnings = displayEarnings(team);
+  const trade = state.data.trades?.teamTotals?.find((row) => String(row.teamId) === String(team.espnTeamId));
   const buyInLine = state.includeBuyIn
     ? `<div class="money-line"><span>Entry fee</span><strong>−${formatMoney(team.buyInDue)}</strong></div>`
     : "";
@@ -731,6 +850,7 @@ function renderLockerForTeam(teamName) {
         ${teamAvatar(team, "profile-avatar")}
         <h3>${escapeHtml(team.team)}</h3>
         <span class="profile-status">${escapeHtml(paymentCopy)}</span>
+        ${trade && state.data.trades.available ? `<p class="locker-trade-stat"><small>Trade net · ${tradeCount(trade.tradeCount)}</small><strong>${tradeValue(trade.net, true, " pts")}</strong><small>${savedTradeLabel()}</small></p>` : ""}
       </article>
       <div class="locker-stat-grid">
         <article class="locker-stat">
@@ -804,13 +924,14 @@ function renderPersonalizedViews() {
   renderOverview();
   renderTeamCards($("#team-search").value);
   renderWaivers();
+  renderTrades();
   renderLockerForTeam(state.activeTeam);
 }
 
 function setActiveTeam(teamName, { save = true } = {}) {
   if (!state.data.summary.some((team) => team.team === teamName)) return;
   state.activeTeam = teamName;
-  if (save) localStorage.setItem(TEAM_STORAGE_KEY, teamName);
+  if (save) localStorage.setItem(TEAM_STORAGE_KEY, String(teamForName(teamName).espnTeamId ?? teamName));
   $("#team-select").value = teamName;
   $("#signin-team-select").value = teamName;
   $("#enter-dashboard").disabled = false;
@@ -847,9 +968,10 @@ function setupTeamExperience() {
   $("#signin-team-select").innerHTML = `<option value="">Choose a team…</option>${teamOptions}`;
 
   const savedTeam = localStorage.getItem(TEAM_STORAGE_KEY);
-  if (savedTeam && teams.some((team) => team.team === savedTeam)) {
-    setActiveTeam(savedTeam, { save: false });
-  } else {
+  const selected = teams.find((team) => savedTeam === String(team.espnTeamId) || savedTeam === team.team);
+  if (selected) {
+    setActiveTeam(selected.team);
+  } else if ($("#welcome-gate").hidden) {
     showWelcomeGate();
   }
 }
@@ -866,7 +988,10 @@ function setupControls() {
     true,
   );
   $("#team-search").addEventListener("input", (event) => renderTeamCards(event.target.value));
-  $("#week-select").addEventListener("change", (event) => renderScheduleWeek(event.target.value));
+  $("#week-select").addEventListener("change", (event) => {
+    state.selectedWeek = Number(event.target.value);
+    renderScheduleWeek(state.selectedWeek);
+  });
   $("#team-select").addEventListener("change", (event) => {
     if (event.target.value) setActiveTeam(event.target.value);
   });
@@ -903,18 +1028,15 @@ async function init() {
   setupControls();
   try {
     try {
+      const response = await fetch(DATA_URL, { cache: "no-cache" });
+      if (!response.ok) throw new Error(`League snapshot returned ${response.status}`);
+      state.data = validateData(await response.json());
+    } catch (snapshotError) {
+      console.warn("Saved snapshot unavailable. Loading from live sources.", snapshotError);
       const live = await loadGoogleSheetData();
       state.data = validateData(live.data);
       state.sourceSignature = live.signature;
       state.usingLiveData = true;
-    } catch (liveError) {
-      console.warn("Live league data was unavailable; loading the saved snapshot.", liveError);
-      const response = await fetch(`${DATA_URL}?v=${Date.now()}`, { cache: "no-store" });
-      if (!response.ok) throw new Error(`League data request failed (${response.status})`);
-      state.data = validateData(await response.json());
-      state.sourceSignature = state.data.meta?.syncedAt || JSON.stringify(state.data.finances);
-      state.usingLiveData = false;
-      showToast("Live stats are temporarily unavailable. Showing the latest saved data.");
     }
 
     renderSync();
@@ -950,14 +1072,25 @@ function startUpdateChecks() {
     try {
       const latest = await loadGoogleSheetData();
       if (!state.usingLiveData || latest.signature !== state.sourceSignature) {
-        const selectedTeamId = state.data?.summary.find((team) => team.team === state.activeTeam)?.espnTeamId;
+        if (!latest.data.meta.espnLive && state.data?.meta.espnLive) {
+          throw new Error("Competition data unavailable. Keeping the last verified scores.");
+        }
+        const pendingTeam = teamForName($("#signin-team-select").value)?.espnTeamId;
+        const selectedTeamId = teamForName(state.activeTeam)?.espnTeamId;
+        const previous = state.data;
         state.data = validateData(latest.data);
+        if (!state.data.trades?.available && previous.trades?.available && previous.season.label === state.data.season.label) {
+          state.data.trades = {
+            ...previous.trades,
+            savedAt: previous.trades.savedAt || previous.meta.syncedAt,
+          };
+        }
         state.sourceSignature = latest.signature;
         state.usingLiveData = true;
         const renamedTeam = state.data.summary.find((team) => team.espnTeamId === selectedTeamId);
         if (renamedTeam) {
           state.activeTeam = renamedTeam.team;
-          localStorage.setItem(TEAM_STORAGE_KEY, renamedTeam.team);
+          localStorage.setItem(TEAM_STORAGE_KEY, String(renamedTeam.espnTeamId));
         }
         renderSync();
         renderSchedule();
@@ -965,6 +1098,13 @@ function startUpdateChecks() {
         renderPotSplit({ animate: state.activeTab === "pot-split" });
         renderWaivers();
         setupTeamExperience();
+        if (!$("#welcome-gate").hidden && pendingTeam != null) {
+          const pending = state.data.summary.find((team) => team.espnTeamId === pendingTeam);
+          if (pending) {
+            $("#signin-team-select").value = pending.team;
+            $("#enter-dashboard").disabled = false;
+          }
+        }
         if (!state.activeTeam) {
           renderOverview();
           renderTeamCards();
@@ -972,12 +1112,15 @@ function startUpdateChecks() {
         showToast("League stats updated.");
       }
     } catch (error) {
+      state.usingLiveData = false;
+      renderSync();
       console.warn("The automatic data check could not complete.", error);
     } finally {
       checking = false;
     }
   };
 
+  if (!state.usingLiveData) void checkForUpdate();
   window.setInterval(checkForUpdate, UPDATE_CHECK_INTERVAL_MS);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) checkForUpdate();

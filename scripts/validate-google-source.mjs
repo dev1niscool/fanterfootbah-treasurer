@@ -1,9 +1,8 @@
 import fs from "node:fs/promises";
 
 import {
-  ESPN_API_FILTER,
-  ESPN_API_URL,
   GOOGLE_SHEET_ID,
+  loadEspnLeagueData,
   mergeEspnData,
   parseGoogleSheetData,
 } from "../site/data-source.js";
@@ -40,12 +39,7 @@ const loaded = await Promise.all(sources.map(loadRows));
 const googleData = parseGoogleSheetData(
   Object.fromEntries(sources.map((source, index) => [source.key, loaded[index]])),
 );
-const espnResponse = await fetch(ESPN_API_URL, {
-  cache: "no-store",
-  headers: { "x-fantasy-filter": ESPN_API_FILTER },
-});
-if (!espnResponse.ok) throw new Error(`ESPN returned ${espnResponse.status}.`);
-const espnData = await espnResponse.json();
+const espnData = await loadEspnLeagueData();
 if (
   !Array.isArray(espnData.transactions) ||
   !espnData.transactions.every((transaction) => ["WAIVER", "FREEAGENT"].includes(transaction.type))
@@ -53,6 +47,7 @@ if (
   throw new Error("Expected ESPN to return only waiver and free-agent transactions.");
 }
 const data = mergeEspnData(googleData, espnData);
+if (!data.trades?.available) throw new Error("ESPN trade history and scores could not be verified.");
 
 if (data.teams.length !== 16) throw new Error(`Expected 16 teams; found ${data.teams.length}.`);
 if (data.buyIns.length !== data.teams.length) {
@@ -63,11 +58,20 @@ if (data.playoffs.placements.length !== 3) {
   throw new Error(`Expected 3 playoff placements; found ${data.playoffs.placements.length}.`);
 }
 if (!data.meta.espnLive) throw new Error("Expected ESPN to be the live competition source.");
-if (!data.teams.some((team) => team.espnTeamId === 1 && team.team === "Bobsondinho's Revenge")) {
-  throw new Error("Team 1 was not matched to its current league name.");
+const liveNames = new Map(espnData.teams.map((team) => [team.id, team.name?.trim()]));
+if (
+  liveNames.size !== data.teams.length ||
+  !data.teams.every((team) => liveNames.get(team.espnTeamId) === team.team)
+) {
+  throw new Error("Every team must match its current ESPN name and team ID.");
 }
-if (!data.teams.some((team) => team.espnTeamId === 7 && team.team === "Futbol Experts")) {
-  throw new Error("Team 7 was not matched to its current league name.");
+const tradeTotals = data.trades.teamTotals;
+if (
+  new Set(tradeTotals.map((team) => team.teamId)).size !== liveNames.size ||
+  !tradeTotals.every((team) => liveNames.has(team.teamId) && Number.isFinite(team.net)) ||
+  Math.abs(tradeTotals.reduce((sum, team) => sum + team.net, 0)) > 0.001
+) {
+  throw new Error("Expected complete, balanced trade totals for every ESPN team.");
 }
 if (!data.teams.every((team) => team.logo?.startsWith("https://") && team.logoType)) {
   throw new Error("Expected every ESPN team to include a secure logo and logo type.");
@@ -140,6 +144,7 @@ console.log(
       waiverClaims: data.waivers.totalClaims,
       freeAgentAdds: data.waivers.totalFreeAgentAdds,
       wireAdds: data.waivers.totalAdds,
+      completedTrades: data.trades.deals.length,
       wireAdds2025: wireHistory2025.totalAdds,
       paidTeams: data.finances.teamsPaid,
       buyInsOutstanding: data.finances.buyInsOutstanding,

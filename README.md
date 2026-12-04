@@ -1,39 +1,19 @@
 # FanterFootbah Treasurer Room
 
-A polished, mobile-friendly dashboard for the FanterFootbah fantasy football league. Visitors choose their team on entry, then get focused views for:
+[Open the league dashboard](https://dev1niscool.github.io/fanterfootbah-treasurer/)
 
-- Competition-first overview with an earnings leaderboard and race chart
-- Team cards with payment status
-- All 14 weeks of regular-season matchups
-- Playoff bracket and prize podium
-- A personal “My Locker” view for each team
+Choose a team to see its record, earnings, schedule, and locker. The league views cover dues, payouts, standings, trades, waivers, and playoffs. Team selection is saved on the device.
 
-## Live data
+## Trade standings
 
-The dashboard combines two live sources directly in the browser:
+The Trades tab ranks participating teams by **points received minus points sent** across completed trades in the 2026 season. Expand a deal to see each player’s contribution. If the players a team receives score 50 after the trade and the players it sends score 20, its net is **+30**.
 
-- Google Sheets is authoritative for buy-ins, prizes, and treasurer payment checkmarks.
-- ESPN is authoritative for current team names, schedule, scores, and results.
+Each deal follows its players independently through the fantasy season. League-scored points count for starters and bench players. A game counts when its kickoff is after the trade processed. Incomplete scoring history is marked pending.
 
-An open dashboard checks both sources every 30 seconds and updates its stats in place when either changes. The visible interface remains team-name-only and does not show source links. The committed `site/data/league.json` file remains a fallback if a live source is temporarily unavailable.
+## Live data and backup
 
-Validate both live sources and their team mapping:
+ESPN supplies team identities, competition results, transactions, and player scores. Google Sheets supplies buy-ins, prizes, and treasurer payment checkmarks. The static site opens immediately from its committed snapshot, checks for live updates on entry and on return to the tab, and continues checking every 30 seconds while visible. Saved data is labeled in the dashboard.
 
-```bash
-npm install
-npm run validate-google-source
-```
+## Development
 
-Refresh the committed backup snapshot:
-
-```bash
-npm run refresh-google-snapshot
-```
-
-## Local preview
-
-Serve the `site` directory with any static server. For example:
-
-```bash
-python3 -m http.server 4173 --directory site
-```
+Serve the static site locally with `python3 -m http.server 4173 --directory site`. To check the scoring rules, run `npm test`. To validate both live sources, run `npm run validate-google-source`. To update the committed backup from validated data, run `npm run refresh-google-snapshot`. Pushing to `main` deploys the contents of `site/` to GitHub Pages.

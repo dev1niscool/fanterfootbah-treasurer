@@ -5,34 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="FanterFootbah league dues, payouts, schedule, playoff prizes, and personalized team stats."
+      content="FanterFootbah league dues, payouts, trades, schedule, playoff prizes, and personalized team stats."
     />
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate" />
     <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate" />
     <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
-    <meta name="theme-color" content="#101d17" />
+    <meta name="theme-color" content="#1c2023" />
     <title>FanterFootbah · Treasurer Room</title>
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./trades.css" />
   </head>
   <body class="is-booting">
     <a class="skip-link" href="#main">Skip to league dashboard</a>
 
     <section class="welcome-gate" id="welcome-gate" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
-      <div class="welcome-card">
-        <span class="welcome-ball" aria-hidden="true">FF</span>
-        <p class="eyebrow">FanterFootbah · 2026</p>
-        <h1 id="welcome-title" tabindex="-1">Which team are you?</h1>
-        <p>Choose your team once. Your dashboard will open with its numbers ready.</p>
-        <label class="signin-select">
-          <span>Your team</span>
-          <select id="signin-team-select">
-            <option value="">Choose a team…</option>
-          </select>
-        </label>
-        <button class="button button-primary welcome-enter" id="enter-dashboard" type="button" disabled>
-          Enter the league <span aria-hidden="true">→</span>
-        </button>
-        <small>No password needed. This only personalizes the public league dashboard.</small>
+      <div class="entry-shell">
+        <div class="entry-masthead">
+          <span class="brand">
+            <span class="brand-mark" aria-hidden="true"><span>FF</span></span>
+            <span class="brand-copy"><strong>FanterFootbah</strong></span>
+          </span>
+          <span class="season-label">2026 Season</span>
+        </div>
+        <div class="entry-spread">
+          <div class="entry-cover">
+            <img src="./assets/gameday.webp" alt="" width="1150" height="767" />
+            <div class="cover-caption">Treasurer<br />Room<span>.</span></div>
+          </div>
+          <div class="welcome-card">
+            <p class="eyebrow">League dashboard</p>
+            <h1 id="welcome-title" tabindex="-1">Pick your team<span>.</span></h1>
+            <p>Follow your matchups, track your earnings, and see how your trades stack up.</p>
+            <label class="signin-select">
+              <span>Your team</span>
+              <select id="signin-team-select">
+                <option value="">Choose a team…</option>
+              </select>
+            </label>
+            <button class="button button-primary welcome-enter" id="enter-dashboard" type="button" disabled>
+              Enter dashboard <span aria-hidden="true">→</span>
+            </button>
+            <small>You can switch teams anytime.</small>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -63,8 +78,8 @@
       <main id="main" tabindex="-1">
         <section class="quick-strip" aria-labelledby="league-title">
           <div class="quick-welcome">
-            <p class="eyebrow">Your 2026 league room</p>
-            <h1 id="league-title">Welcome back, <span id="welcome-team-name">team</span>.</h1>
+            <p class="eyebrow">2026 Season <span aria-hidden="true"></span> Team dashboard</p>
+            <h1 id="league-title"><span id="welcome-team-name">Your team</span></h1>
             <p id="welcome-team-summary">Your dashboard is loading…</p>
           </div>
           <div class="quick-stat-grid" aria-label="Your quick stats">
@@ -88,6 +103,9 @@
             <button class="tab-button" id="tab-teams" role="tab" aria-selected="false" aria-controls="teams" data-tab="teams">
               Teams
             </button>
+            <button class="tab-button" id="tab-trades" role="tab" aria-selected="false" aria-controls="trades" data-tab="trades">
+              Trades
+            </button>
             <button class="tab-button" id="tab-waivers" role="tab" aria-selected="false" aria-controls="waivers" data-tab="waivers">
               Waivers
             </button>
@@ -110,36 +128,43 @@
           <section class="tab-panel is-active" id="overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
             <div class="section-heading">
               <div>
-                <p class="eyebrow">Competition board</p>
-                <h2>Race for the cash</h2>
+                <h2>League overview</h2>
               </div>
             </div>
 
-            <article class="panel panel-wide">
-              <div class="panel-heading">
-                <div>
-                  <p class="panel-kicker">Show me the money</p>
-                  <h3>Earnings leaderboard</h3>
+            <div class="overview-trades">
+              <div><small>Trade leader</small><strong id="overview-trade-leader"></strong><span id="overview-trade-date"></span></div>
+              <button class="text-button" type="button" data-jump-tab="trades">Trade standings →</button>
+            </div>
+            <div class="overview-spread">
+              <article class="panel panel-wide">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Earnings leaderboard</h3>
+                  </div>
+                  <button class="text-button" type="button" data-jump-tab="teams">All teams →</button>
                 </div>
-                <button class="text-button" type="button" data-jump-tab="teams">All teams →</button>
-              </div>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">Rank</th>
-                      <th scope="col">Team</th>
-                      <th scope="col">Wins</th>
-                      <th scope="col">League pts</th>
-                      <th scope="col" id="leaderboard-money-heading">Earnings</th>
-                    </tr>
-                  </thead>
-                  <tbody id="leaderboard-body"></tbody>
-                </table>
-              </div>
-            </article>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Rank</th>
+                        <th scope="col">Team</th>
+                        <th scope="col">Wins</th>
+                        <th scope="col">League pts</th>
+                        <th scope="col" id="leaderboard-money-heading">Earnings</th>
+                      </tr>
+                    </thead>
+                    <tbody id="leaderboard-body"></tbody>
+                  </table>
+                </div>
+              </article>
 
-            <div class="fun-stat-grid" id="fun-stats"></div>
+              <aside class="overview-aside" aria-labelledby="league-leaders-title">
+                <div class="aside-heading"><h3 id="league-leaders-title">League leaders</h3></div>
+                <div class="fun-stat-grid" id="fun-stats"></div>
+              </aside>
+            </div>
 
             <div class="glance-heading">
               <div>
@@ -165,11 +190,21 @@
             <div class="team-grid" id="team-grid"></div>
           </section>
 
+          <section class="tab-panel" id="trades" role="tabpanel" aria-labelledby="tab-trades" tabindex="0" hidden>
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">2026 season</p>
+                <h2>Trade ledger</h2>
+              </div>
+            </div>
+            <p class="trade-method">Net points = received players’ scores − sent players’ scores. Each deal counts games that kick off after it goes through, even if a player is benched or traded again. Picks and waiver budgets contribute zero points.</p>
+            <div id="trade-content"></div>
+          </section>
+
           <section class="tab-panel" id="waivers" role="tabpanel" aria-labelledby="tab-waivers" tabindex="0" hidden>
             <div class="section-heading waiver-section-heading">
               <div>
-                <p class="eyebrow">Waiver wire activity</p>
-                <h2>Who wants it most?</h2>
+                <h2>Waiver wire</h2>
               </div>
               <div class="waiver-total" id="waiver-total" aria-live="polite"></div>
             </div>
@@ -251,7 +286,7 @@
             <div class="section-heading">
               <div>
                 <p class="eyebrow">Weeks 15–17</p>
-                <h2>The road to the money</h2>
+                <h2>Playoff bracket</h2>
               </div>
               <p>Quarterfinals through the championship.</p>
             </div>
@@ -268,8 +303,7 @@
           <section class="tab-panel" id="pot-split" role="tabpanel" aria-labelledby="tab-pot-split" tabindex="0" hidden>
             <div class="section-heading">
               <div>
-                <p class="eyebrow">Follow every dollar</p>
-                <h2>How the pot gets divided</h2>
+                <h2>Pot split</h2>
               </div>
             </div>
             <div id="pot-split-content"></div>
@@ -279,7 +313,7 @@
             <div class="locker-intro">
               <div>
                 <p class="eyebrow"><span></span> Personal stat room</p>
-                <h2>How are <em>you</em> doing?</h2>
+                <h2>My locker</h2>
                 <p>Your team’s season, payments, results, and earnings in one place.</p>
               </div>
               <label class="select-field team-select-field">
