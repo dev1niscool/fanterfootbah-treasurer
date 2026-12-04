@@ -50,3 +50,21 @@ test("that week's NFL schedule must cover all teams and have every game's stats 
   proTeams[0].proGamesByScoringPeriod[17][0].statsOfficial = false;
   assert.equal(finalWeekIsOfficial(proTeams, 17), false);
 });
+
+test("decided championship and third-place games settle the season before rankings are published", () => {
+  const league = completedLeague();
+  for (const team of league.teams) team.rankFinal = 0;
+  const games = [
+    [16, 1, 2, "AWAY", "WINNERS_BRACKET"], [16, 3, 4, "HOME", "WINNERS_BRACKET"],
+    [17, 1, 4, "HOME", "WINNERS_BRACKET"], [17, 2, 3, "AWAY", "WINNERS_CONSOLATION_LADDER"],
+  ];
+  for (const [matchupPeriodId, away, home, winner, playoffTierType] of games) {
+    league.schedule.push({
+      id: league.schedule.length + 1, matchupPeriodId, away: { teamId: away },
+      home: { teamId: home }, winner, playoffTierType,
+    });
+  }
+  assert.equal(buildLeagueData(league).season.complete, true);
+  league.schedule.at(-1).winner = "UNDECIDED";
+  assert.equal(buildLeagueData(league).season.complete, false);
+});
