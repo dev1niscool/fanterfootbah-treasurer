@@ -4,12 +4,13 @@
     "syncMode": "live-espn",
     "espnLive": true,
     "schemaVersion": 7,
-    "syncedAt": "2026-12-04T07:40:23.075Z"
+    "syncedAt": "2026-12-04T07:56:17.945Z"
   },
   "season": {
     "label": "2026",
     "regularSeasonWeeks": 14,
-    "matchesPerWeek": 8
+    "matchesPerWeek": 8,
+    "complete": false
   },
   "finances": {
     "buyInPerTeam": 30,

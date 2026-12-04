@@ -13,5 +13,6 @@ The dashboard uses the 2026 ESPN football league, ID 635040019. The league’s f
 - Overview features the earnings leaderboard and trade leader. Trades ranks participants by season net points and includes a breakdown for each completed deal.
 - The Waivers view includes successful waiver and free-agent additions and an expandable 2025 archive.
 - Keep tables and brackets readable on phones. Preserve keyboard tab navigation and reduced-motion support.
-- Load the saved league snapshot on entry and refresh from ESPN when the dashboard opens, returns to the foreground, and every 30 seconds while visible. The site should identify saved data when a source is unavailable.
-- Maintain the saved snapshot with `npm run refresh-data`. Run `npm test` and `npm run validate-data` before publishing changes that affect scoring or data sources.
+- Load the saved league snapshot on entry and refresh from ESPN when the dashboard opens, returns to the foreground, and every 30 seconds while visible during the season. The site should identify saved data when a source is unavailable.
+- The weekly workflow publishes a validated snapshot each Tuesday after Monday Night Football. The last successful publication with `season.complete` ends the weekly workflow and browser polling.
+- For a manual refresh during the season, use `npm run refresh-data`. Run `npm test` and `npm run validate-data` before publishing changes that affect scoring or data sources.

@@ -11,6 +11,7 @@ const state = {
   selectedWeek: null,
   sourceSignature: null,
   usingLiveData: false,
+  finalSnapshot: false,
 };
 
 const money = new Intl.NumberFormat("en-US", {
@@ -170,10 +171,19 @@ function renderSync() {
   const syncedDate = new Date(syncedAt);
   const isValid = !Number.isNaN(syncedDate.valueOf());
 
+  if (state.finalSnapshot) {
+    const label = isValid ? `Final snapshot saved ${dateTime.format(syncedDate)}` : "Final season snapshot";
+    $("#sync-label").textContent = "Season final";
+    $("#sync-pill").title = label;
+    $("#sync-pill").classList.remove("is-stale");
+    $("#footer-sync").textContent = `${state.data.season.label} season final · ${label}`;
+    return;
+  }
+
   if (!state.usingLiveData) {
     const label = isValid ? `Saved ${dateTime.format(syncedDate)}` : "Saved league snapshot";
     $("#sync-label").textContent = "Saved data";
-    $("#sync-pill").title = `${label} · live sources are reconnecting`;
+    $("#sync-pill").title = `${label} · checking ESPN for live scores`;
     $("#sync-pill").classList.add("is-stale");
     $("#footer-sync").textContent = `${label} · checking for live updates every 30 seconds`;
     return;
@@ -183,7 +193,7 @@ function renderSync() {
   $("#sync-label").textContent = espnLive ? "League data live" : "League data syncing";
   $("#sync-pill").title = `${label} · checks for updates every 30 seconds`;
   $("#sync-pill").classList.toggle("is-stale", !espnLive);
-  $("#footer-sync").textContent = `${label} · live stats refresh automatically every 30 seconds`;
+  $("#footer-sync").textContent = `${label} · live scores refresh every 30 seconds · league snapshots publish weekly`;
 }
 
 function renderQuickStrip() {
@@ -375,14 +385,14 @@ function renderTrades() {
   $("#overview-trade-date").textContent = ledger?.available ? savedTradeLabel() : "";
   if (!ledger?.available) {
     leader.textContent = "Trade history unavailable";
-    content.innerHTML = '<div class="panel trade-empty"><h3>Trade history unavailable</h3><p>Checking again with the next league update.</p></div>';
+    content.innerHTML = `<div class="panel trade-empty"><h3>Trade history unavailable</h3>${state.finalSnapshot ? "" : "<p>Checking again with the next league update.</p>"}</div>`;
     return;
   }
   const saved = savedTradeLabel();
-  const savedNotice = saved ? `<p class="trade-saved">${saved} · Checking for updates</p>` : "";
+  const savedNotice = saved ? `<p class="trade-saved">${saved} · ${state.finalSnapshot ? "Season final" : "Checking for updates"}</p>` : "";
   if (!ledger.deals.length) {
-    leader.textContent = "No completed trades yet";
-    content.innerHTML = `${savedNotice}<div class="panel trade-empty"><h3>No completed trades yet</h3><p>The first completed deal will start the season leaderboard.</p></div>`;
+    leader.textContent = state.finalSnapshot ? "No completed trades" : "No completed trades yet";
+    content.innerHTML = `${savedNotice}<div class="panel trade-empty"><h3>${leader.textContent}</h3>${state.finalSnapshot ? "" : "<p>The first completed deal will start the season leaderboard.</p>"}</div>`;
     return;
   }
 
@@ -972,14 +982,19 @@ function validateData(data) {
   return data;
 }
 
+async function readPublishedSnapshot() {
+  const response = await fetch(DATA_URL, { cache: "no-cache" });
+  if (!response.ok) throw new Error(`League snapshot returned ${response.status}`);
+  return validateData(await response.json());
+}
+
 async function init() {
   setupTabs();
   setupControls();
   try {
     try {
-      const response = await fetch(DATA_URL, { cache: "no-cache" });
-      if (!response.ok) throw new Error(`League snapshot returned ${response.status}`);
-      state.data = validateData(await response.json());
+      state.data = await readPublishedSnapshot();
+      state.finalSnapshot = state.data.season.complete === true;
     } catch (snapshotError) {
       console.warn("Saved snapshot unavailable. Loading from live sources.", snapshotError);
       const live = await loadLeagueData();
@@ -1002,7 +1017,7 @@ async function init() {
       showToast("Live competition data is temporarily delayed. Saved team details are being shown.");
     }
     document.body.classList.remove("is-booting");
-    startUpdateChecks();
+    if (!state.finalSnapshot) startUpdateChecks();
   } catch (error) {
     console.error(error);
     $("#sync-label").textContent = "Data unavailable";
@@ -1014,13 +1029,29 @@ async function init() {
 
 function startUpdateChecks() {
   let checking = false;
+  let interval;
+  const onVisibilityChange = () => {
+    if (!document.hidden) void checkForUpdate();
+  };
 
   const checkForUpdate = async () => {
-    if (checking || document.hidden) return;
+    if (checking || document.hidden || state.finalSnapshot) return;
     checking = true;
     try {
-      const latest = await loadLeagueData();
-      if (!state.usingLiveData || latest.signature !== state.sourceSignature) {
+      // Only the published snapshot has passed the final standings and trade checks.
+      let finalData;
+      if (state.data.season.complete === true) {
+        try {
+          const published = await readPublishedSnapshot();
+          if (published.season.complete === true && published.season.label === state.data.season.label) {
+            finalData = published;
+          }
+        } catch (error) {
+          console.warn("The final league snapshot is not available yet.", error);
+        }
+      }
+      const latest = finalData ? { data: finalData, signature: finalData.meta.syncedAt } : await loadLeagueData();
+      if (finalData || !state.usingLiveData || latest.signature !== state.sourceSignature) {
         if (!latest.data.meta.espnLive && state.data?.meta.espnLive) {
           throw new Error("Competition data unavailable. Keeping the last verified scores.");
         }
@@ -1035,7 +1066,12 @@ function startUpdateChecks() {
           };
         }
         state.sourceSignature = latest.signature;
-        state.usingLiveData = true;
+        state.finalSnapshot = Boolean(finalData);
+        state.usingLiveData = !state.finalSnapshot;
+        if (state.finalSnapshot) {
+          window.clearInterval(interval);
+          document.removeEventListener("visibilitychange", onVisibilityChange);
+        }
         const renamedTeam = state.data.summary.find((team) => team.espnTeamId === selectedTeamId);
         if (renamedTeam) {
           state.activeTeam = renamedTeam.team;
@@ -1070,10 +1106,8 @@ function startUpdateChecks() {
   };
 
   if (!state.usingLiveData) void checkForUpdate();
-  window.setInterval(checkForUpdate, UPDATE_CHECK_INTERVAL_MS);
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) checkForUpdate();
-  });
+  interval = window.setInterval(checkForUpdate, UPDATE_CHECK_INTERVAL_MS);
+  document.addEventListener("visibilitychange", onVisibilityChange);
 }
 
 init();

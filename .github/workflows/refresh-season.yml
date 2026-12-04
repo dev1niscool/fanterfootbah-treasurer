@@ -1,0 +1,75 @@
+name: Weekly 2026 league update
+
+on:
+  schedule:
+    # Tuesday morning, after Monday Night Football (Eastern Standard Time).
+    - cron: "17 15 * * 2"
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-2026-league
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      complete: ${{ steps.snapshot.outputs.complete }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Refresh and validate the league snapshot
+        id: snapshot
+        shell: bash
+        run: |
+          season_complete() {
+            node -p "require('./site/data/league.json').season.complete === true"
+          }
+          # A failed publication can retry from the already validated final file.
+          if [[ "$(season_complete)" != true ]]; then
+            for attempt in 1 2 3; do
+              if npm run refresh-data; then break; fi
+              if [[ "$attempt" == 3 ]]; then exit 1; fi
+              sleep 30
+            done
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add site/data/league.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Refresh 2026 league results"
+              git push origin HEAD:main
+            fi
+          fi
+          echo "complete=$(season_complete)" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: refresh
+    uses: ./.github/workflows/pages.yml
+    with:
+      publish_ref: main
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+  finish:
+    needs: [refresh, publish]
+    if: needs.refresh.outputs.complete == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: End weekly updates after the final publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable refresh-season.yml --repo "$GITHUB_REPOSITORY"

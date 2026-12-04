@@ -50,18 +50,55 @@ export async function loadEspnLeagueData() {
     if (!Array.isArray(data.teams) || !Array.isArray(data.schedule) || !Array.isArray(data.transactions)) {
       throw new Error("ESPN returned incomplete league data.");
     }
-    const [transactions, tradeLedger] = await Promise.all([
+    const [transactions, tradeLedger, finalWeekStatsOfficial] = await Promise.all([
       loadSeasonWireTransactions(data, { url: ESPN_API_URL, filter: ESPN_API_FILTER }).catch((error) => {
         console.warn("Season waiver history is unavailable.", error);
         return null;
       }),
       loadTradeLedger(ESPN_API_URL, data),
+      loadFinalWeekStatus(data),
     ]);
     data.transactions = transactions;
     data.tradeLedger = tradeLedger;
+    data.finalWeekStatsOfficial = finalWeekStatsOfficial;
     return data;
   } finally {
     clearTimeout(timeout);
+  }
+}
+
+// All 32 NFL teams play in the 2026 league's final scoring week. A partial
+// schedule must never turn a running ledger into a final one.
+export function finalWeekIsOfficial(proTeams, period) {
+  if (!Array.isArray(proTeams)) return false;
+  const teamIds = new Set();
+  const gameIds = new Set();
+  for (const team of proTeams) {
+    if (team.id === 0) continue; // ESPN's free-agent placeholder.
+    const games = team.proGamesByScoringPeriod?.[period];
+    if (games?.length !== 1) return false;
+    const game = games[0];
+    if (!game.id || game.scoringPeriodId !== period || game.statsOfficial !== true ||
+        ![game.homeProTeamId, game.awayProTeamId].includes(team.id)) return false;
+    teamIds.add(team.id);
+    gameIds.add(game.id);
+  }
+  return teamIds.size === 32 && gameIds.size === 16;
+}
+
+async function loadFinalWeekStatus(league) {
+  const period = league.status?.finalScoringPeriod;
+  if (!Number.isInteger(period) || league.scoringPeriodId !== period) return false;
+  const url = new URL(ESPN_API_URL);
+  url.pathname = url.pathname.split("/segments/")[0];
+  url.search = new URLSearchParams({ view: "proTeamSchedules_wl" });
+  try {
+    const response = await fetch(url, { cache: "no-cache", signal: AbortSignal.timeout(12_000) });
+    if (!response.ok) throw new Error(`NFL schedule returned HTTP ${response.status}.`);
+    return finalWeekIsOfficial((await response.json()).settings?.proTeams, period);
+  } catch (error) {
+    console.warn("Could not verify final-week scoring.", error);
+    return false;
   }
 }
 
@@ -189,6 +226,22 @@ function playoffBracket(matches, teamsById, regularWeeks, espnTeams) {
   return { games, placements };
 }
 
+function seasonIsComplete(espn, schedule, playoffs, regularWeeks, matchesPerWeek) {
+  const finalPeriod = espn.status?.finalScoringPeriod;
+  if (espn.seasonId !== 2026 || finalPeriod !== regularWeeks + 3 ||
+      !Number.isInteger(espn.scoringPeriodId) || espn.scoringPeriodId < finalPeriod) return false;
+  if (espn.scoringPeriodId === finalPeriod && espn.finalWeekStatsOfficial !== true) return false;
+  if (schedule.length !== regularWeeks * matchesPerWeek ||
+      schedule.some((game) => !game.tied && game.winnerTeamId === null)) return false;
+
+  const ids = playoffs.placements.map((placement) => placement.espnTeamId);
+  if (!ids.every(Number.isInteger) || new Set(ids).size !== 3) return false;
+  const finalRanksPosted = [1, 2, 3].every((place) =>
+    espn.teams.filter((team) => team.rankFinal === place).length === 1);
+  const medalGames = playoffs.games.filter((game) => ["Championship", "Third Place"].includes(game.round));
+  return finalRanksPosted || medalGames.every((game) => game.teamA && game.teamB && game.winner);
+}
+
 export function buildLeagueData(espn) {
   const teams = leagueTeams(espn);
   const teamsById = new Map(teams.map((team) => [team.espnTeamId, team]));
@@ -220,7 +273,10 @@ export function buildLeagueData(espn) {
   });
   return {
     meta: { leagueName: "FanterFootbah", syncMode: "live-espn", espnLive: true, schemaVersion: 7 },
-    season: { label: String(espn.seasonId), regularSeasonWeeks, matchesPerWeek },
+    season: {
+      label: String(espn.seasonId), regularSeasonWeeks, matchesPerWeek,
+      complete: seasonIsComplete(espn, schedule, playoffs, regularSeasonWeeks, matchesPerWeek),
+    },
     finances: { buyInPerTeam: ENTRY_FEE, teamCount: teams.length, totalPot, regularSeasonPool, playoffPrizePool, exactPrizePerMatch },
     teams, schedule, summary, playoffs,
     trades: espn.tradeLedger ?? unavailableTrades(),
