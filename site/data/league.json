@@ -4,7 +4,7 @@
     "syncMode": "live-espn",
     "espnLive": true,
     "schemaVersion": 7,
-    "syncedAt": "2026-12-09T01:18:56.597Z"
+    "syncedAt": "2026-12-16T07:23:32.537Z"
   },
   "season": {
     "label": "2026",
@@ -27,15 +27,15 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/logo-packs/core/BobsBurgers/Bob.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1324.5399999999997,
-      "pointsAgainst": 1247.7799999999997,
-      "espnWins": 7,
+      "pointsFor": 1461.0399999999997,
+      "pointsAgainst": 1315.0799999999997,
+      "espnWins": 8,
       "espnLosses": 6,
       "espnTies": 0,
-      "playoffSeed": 7,
-      "waiverClaims": 19,
-      "freeAgentAdds": 9,
-      "wireAdds": 28
+      "playoffSeed": 6,
+      "waiverClaims": 20,
+      "freeAgentAdds": 10,
+      "wireAdds": 30
     },
     {
       "espnTeamId": 2,
@@ -43,15 +43,15 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/ffl/images/default_logos/19.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1444.3,
-      "pointsAgainst": 1250.3600000000001,
-      "espnWins": 10,
+      "pointsFor": 1568.1799999999998,
+      "pointsAgainst": 1367.42,
+      "espnWins": 11,
       "espnLosses": 3,
       "espnTies": 0,
       "playoffSeed": 2,
-      "waiverClaims": 12,
-      "freeAgentAdds": 15,
-      "wireAdds": 27
+      "waiverClaims": 13,
+      "freeAgentAdds": 17,
+      "wireAdds": 30
     },
     {
       "espnTeamId": 3,
@@ -59,15 +59,15 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/logo-packs/core/StadiumFoods-ESPN/stadium-foods_cheeseburger.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1352.9599999999998,
-      "pointsAgainst": 1315.38,
+      "pointsFor": 1443.6399999999999,
+      "pointsAgainst": 1408.1200000000001,
       "espnWins": 7,
-      "espnLosses": 6,
+      "espnLosses": 7,
       "espnTies": 0,
-      "playoffSeed": 6,
+      "playoffSeed": 8,
       "waiverClaims": 3,
-      "freeAgentAdds": 4,
-      "wireAdds": 7
+      "freeAgentAdds": 5,
+      "wireAdds": 8
     },
     {
       "espnTeamId": 4,
@@ -75,10 +75,10 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/logo-packs/ffl/AtTheStadium-RobbHarskamp/At_The_Stadium_01.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1143.3799999999999,
-      "pointsAgainst": 1321.1600000000003,
+      "pointsFor": 1210.6799999999998,
+      "pointsAgainst": 1457.6600000000003,
       "espnWins": 5,
-      "espnLosses": 8,
+      "espnLosses": 9,
       "espnTies": 0,
       "playoffSeed": 14,
       "waiverClaims": 2,
@@ -91,15 +91,15 @@
       "active": true,
       "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/954d2ec0-8c6e-11f0-afb5-e14f006a2a34",
       "logoType": "CUSTOM_UPLOAD",
-      "pointsFor": 1542.08,
-      "pointsAgainst": 1270.86,
-      "espnWins": 11,
+      "pointsFor": 1642.36,
+      "pointsAgainst": 1367.84,
+      "espnWins": 12,
       "espnLosses": 2,
       "espnTies": 0,
       "playoffSeed": 1,
       "waiverClaims": 10,
-      "freeAgentAdds": 12,
-      "wireAdds": 22
+      "freeAgentAdds": 13,
+      "wireAdds": 23
     },
     {
       "espnTeamId": 6,
@@ -107,15 +107,15 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/logo-packs/ffl/AtTheStadium-RobbHarskamp/At_The_Stadium_09.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1225.6,
-      "pointsAgainst": 1313.34,
+      "pointsFor": 1342.6599999999999,
+      "pointsAgainst": 1437.2199999999998,
       "espnWins": 5,
-      "espnLosses": 8,
+      "espnLosses": 9,
       "espnTies": 0,
       "playoffSeed": 13,
       "waiverClaims": 0,
-      "freeAgentAdds": 6,
-      "wireAdds": 6
+      "freeAgentAdds": 7,
+      "wireAdds": 7
     },
     {
       "espnTeamId": 7,
@@ -123,10 +123,10 @@
       "active": true,
       "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/504e37f0-7ee5-11f1-b80e-15498269b8f1",
       "logoType": "CUSTOM_UPLOAD",
-      "pointsFor": 1243.4,
-      "pointsAgainst": 1408.9599999999998,
+      "pointsFor": 1340.38,
+      "pointsAgainst": 1509.2399999999998,
       "espnWins": 6,
-      "espnLosses": 7,
+      "espnLosses": 8,
       "espnTies": 0,
       "playoffSeed": 12,
       "waiverClaims": 4,
@@ -139,9 +139,9 @@
       "active": true,
       "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/a16611c0-9d0e-11f1-b987-2730e362696d",
       "logoType": "CUSTOM_UPLOAD",
-      "pointsFor": 1124.1200000000001,
-      "pointsAgainst": 1417.3799999999999,
-      "espnWins": 1,
+      "pointsFor": 1241.7600000000002,
+      "pointsAgainst": 1520.58,
+      "espnWins": 2,
       "espnLosses": 12,
       "espnTies": 0,
       "playoffSeed": 16,
@@ -155,15 +155,15 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/logo-packs/ffl/1stStringAllStars-SportsManias-WR/sutton-01.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1387.7799999999997,
-      "pointsAgainst": 1344.4999999999998,
+      "pointsFor": 1499.4399999999998,
+      "pointsAgainst": 1481.5999999999997,
       "espnWins": 6,
-      "espnLosses": 7,
+      "espnLosses": 8,
       "espnTies": 0,
       "playoffSeed": 10,
-      "waiverClaims": 13,
-      "freeAgentAdds": 18,
-      "wireAdds": 31
+      "waiverClaims": 14,
+      "freeAgentAdds": 19,
+      "wireAdds": 33
     },
     {
       "espnTeamId": 10,
@@ -171,15 +171,15 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/logo-packs/ffl/Blockparty-RobbHars/blockplayers-01.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1318.46,
-      "pointsAgainst": 1346.78,
+      "pointsFor": 1391.64,
+      "pointsAgainst": 1469.34,
       "espnWins": 6,
-      "espnLosses": 7,
+      "espnLosses": 8,
       "espnTies": 0,
       "playoffSeed": 11,
       "waiverClaims": 7,
-      "freeAgentAdds": 22,
-      "wireAdds": 29
+      "freeAgentAdds": 23,
+      "wireAdds": 30
     },
     {
       "espnTeamId": 11,
@@ -187,15 +187,15 @@
       "active": true,
       "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/23109f90-7be3-11f0-9d0e-d3c969c03a65",
       "logoType": "CUSTOM_UPLOAD",
-      "pointsFor": 1212.6799999999998,
-      "pointsAgainst": 1262.7799999999997,
-      "espnWins": 7,
+      "pointsFor": 1305.4199999999998,
+      "pointsAgainst": 1353.4599999999998,
+      "espnWins": 8,
       "espnLosses": 6,
       "espnTies": 0,
-      "playoffSeed": 9,
-      "waiverClaims": 11,
-      "freeAgentAdds": 12,
-      "wireAdds": 23
+      "playoffSeed": 7,
+      "waiverClaims": 13,
+      "freeAgentAdds": 14,
+      "wireAdds": 27
     },
     {
       "espnTeamId": 12,
@@ -203,15 +203,15 @@
       "active": true,
       "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/b3e8fd30-9828-11f0-90f7-112fa0f42e74",
       "logoType": "CUSTOM_UPLOAD",
-      "pointsFor": 1474.2,
-      "pointsAgainst": 1390.74,
-      "espnWins": 7,
+      "pointsFor": 1588.64,
+      "pointsAgainst": 1463.9,
+      "espnWins": 8,
       "espnLosses": 6,
       "espnTies": 0,
       "playoffSeed": 4,
-      "waiverClaims": 16,
-      "freeAgentAdds": 22,
-      "wireAdds": 38
+      "waiverClaims": 17,
+      "freeAgentAdds": 26,
+      "wireAdds": 43
     },
     {
       "espnTeamId": 13,
@@ -219,15 +219,15 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/logo-packs/core/DIS_Avengers_EndGame/DIS_Avengers_EndGame_Thanos.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1409.8399999999997,
-      "pointsAgainst": 1355.02,
-      "espnWins": 8,
+      "pointsFor": 1532.3999999999996,
+      "pointsAgainst": 1428.2,
+      "espnWins": 9,
       "espnLosses": 5,
       "espnTies": 0,
       "playoffSeed": 3,
-      "waiverClaims": 9,
-      "freeAgentAdds": 11,
-      "wireAdds": 20
+      "waiverClaims": 10,
+      "freeAgentAdds": 12,
+      "wireAdds": 22
     },
     {
       "espnTeamId": 14,
@@ -235,15 +235,15 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/ffl/images/default_logos/12.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1414.58,
-      "pointsAgainst": 1333.96,
-      "espnWins": 7,
+      "pointsFor": 1551.6799999999998,
+      "pointsAgainst": 1445.6200000000001,
+      "espnWins": 8,
       "espnLosses": 6,
       "espnTies": 0,
       "playoffSeed": 5,
-      "waiverClaims": 12,
-      "freeAgentAdds": 20,
-      "wireAdds": 32
+      "waiverClaims": 14,
+      "freeAgentAdds": 21,
+      "wireAdds": 35
     },
     {
       "espnTeamId": 15,
@@ -251,15 +251,15 @@
       "active": true,
       "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/f9e985f0-9c25-11f1-a12e-9f0d745a1019",
       "logoType": "CUSTOM_UPLOAD",
-      "pointsFor": 1288.4199999999998,
-      "pointsAgainst": 1234.2,
+      "pointsFor": 1361.58,
+      "pointsAgainst": 1348.64,
       "espnWins": 7,
-      "espnLosses": 6,
+      "espnLosses": 7,
       "espnTies": 0,
-      "playoffSeed": 8,
+      "playoffSeed": 9,
       "waiverClaims": 6,
-      "freeAgentAdds": 11,
-      "wireAdds": 17
+      "freeAgentAdds": 12,
+      "wireAdds": 18
     },
     {
       "espnTeamId": 16,
@@ -267,10 +267,10 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/ffl/images/default_logos/20.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1296.9600000000003,
-      "pointsAgainst": 1390.1000000000004,
+      "pointsFor": 1400.1600000000003,
+      "pointsAgainst": 1507.7400000000005,
       "espnWins": 4,
-      "espnLosses": 9,
+      "espnLosses": 10,
       "espnTies": 0,
       "playoffSeed": 15,
       "waiverClaims": 7,
@@ -2263,15 +2263,15 @@
       "homeTeamId": 9,
       "awayTeam": "Free Rashee Rice",
       "homeTeam": "Courtland Sutton",
-      "awayScore": 0,
-      "homeScore": 0,
-      "awayWon": false,
+      "awayScore": 137.1,
+      "homeScore": 111.66,
+      "awayWon": true,
       "homeWon": false,
-      "winner": null,
-      "winnerTeamId": null,
+      "winner": "Free Rashee Rice",
+      "winnerTeamId": 14,
       "tied": false,
       "scheduledShare": 1.875,
-      "cashPayout": 0,
+      "cashPayout": 1.87,
       "source": "espn"
     },
     {
@@ -2282,15 +2282,15 @@
       "homeTeamId": 16,
       "awayTeam": "Autism Speaks",
       "homeTeam": "Big Hog Gabe",
-      "awayScore": 0,
-      "homeScore": 0,
-      "awayWon": false,
+      "awayScore": 117.64,
+      "homeScore": 103.2,
+      "awayWon": true,
       "homeWon": false,
-      "winner": null,
-      "winnerTeamId": null,
+      "winner": "Autism Speaks",
+      "winnerTeamId": 8,
       "tied": false,
       "scheduledShare": 1.875,
-      "cashPayout": 0,
+      "cashPayout": 1.87,
       "source": "espn"
     },
     {
@@ -2301,15 +2301,15 @@
       "homeTeamId": 4,
       "awayTeam": "Olave Rodrigo",
       "homeTeam": "Big Chungus",
-      "awayScore": 0,
-      "homeScore": 0,
-      "awayWon": false,
+      "awayScore": 136.5,
+      "homeScore": 67.3,
+      "awayWon": true,
       "homeWon": false,
-      "winner": null,
-      "winnerTeamId": null,
+      "winner": "Olave Rodrigo",
+      "winnerTeamId": 1,
       "tied": false,
       "scheduledShare": 1.875,
-      "cashPayout": 0,
+      "cashPayout": 1.87,
       "source": "espn"
     },
     {
@@ -2320,15 +2320,15 @@
       "homeTeamId": 7,
       "awayTeam": "Hot Dog U Bean Eaters",
       "homeTeam": "Futbol Experts",
-      "awayScore": 0,
-      "homeScore": 0,
-      "awayWon": false,
+      "awayScore": 100.28,
+      "homeScore": 96.98,
+      "awayWon": true,
       "homeWon": false,
-      "winner": null,
-      "winnerTeamId": null,
+      "winner": "Hot Dog U Bean Eaters",
+      "winnerTeamId": 5,
       "tied": false,
       "scheduledShare": 1.875,
-      "cashPayout": 0,
+      "cashPayout": 1.87,
       "source": "espn"
     },
     {
@@ -2339,15 +2339,15 @@
       "homeTeamId": 2,
       "awayTeam": "Ball Fondilers ",
       "homeTeam": "Big Body Newms",
-      "awayScore": 0,
-      "homeScore": 0,
+      "awayScore": 117.06,
+      "homeScore": 123.88,
       "awayWon": false,
-      "homeWon": false,
-      "winner": null,
-      "winnerTeamId": null,
+      "homeWon": true,
+      "winner": "Big Body Newms",
+      "winnerTeamId": 2,
       "tied": false,
       "scheduledShare": 1.875,
-      "cashPayout": 0,
+      "cashPayout": 1.87,
       "source": "espn"
     },
     {
@@ -2358,15 +2358,15 @@
       "homeTeamId": 15,
       "awayTeam": "DeVinta Smith",
       "homeTeam": "wupwtw",
-      "awayScore": 0,
-      "homeScore": 0,
-      "awayWon": false,
+      "awayScore": 114.44,
+      "homeScore": 73.16,
+      "awayWon": true,
       "homeWon": false,
-      "winner": null,
-      "winnerTeamId": null,
+      "winner": "DeVinta Smith",
+      "winnerTeamId": 12,
       "tied": false,
       "scheduledShare": 1.875,
-      "cashPayout": 0,
+      "cashPayout": 1.87,
       "source": "espn"
     },
     {
@@ -2377,15 +2377,15 @@
       "homeTeamId": 13,
       "awayTeam": "Tung Tung Shakir",
       "homeTeam": "Hawk2Allah",
-      "awayScore": 0,
-      "homeScore": 0,
+      "awayScore": 73.18,
+      "homeScore": 122.56,
       "awayWon": false,
-      "homeWon": false,
-      "winner": null,
-      "winnerTeamId": null,
+      "homeWon": true,
+      "winner": "Hawk2Allah",
+      "winnerTeamId": 13,
       "tied": false,
       "scheduledShare": 1.875,
-      "cashPayout": 0,
+      "cashPayout": 1.87,
       "source": "espn"
     },
     {
@@ -2396,15 +2396,15 @@
       "homeTeamId": 11,
       "awayTeam": "brazil bru h",
       "homeTeam": "It was a G.I. Jane joke",
-      "awayScore": 0,
-      "homeScore": 0,
+      "awayScore": 90.68,
+      "homeScore": 92.74,
       "awayWon": false,
-      "homeWon": false,
-      "winner": null,
-      "winnerTeamId": null,
+      "homeWon": true,
+      "winner": "It was a G.I. Jane joke",
+      "winnerTeamId": 11,
       "tied": false,
       "scheduledShare": 1.875,
-      "cashPayout": 0,
+      "cashPayout": 1.87,
       "source": "espn"
     }
   ],
@@ -2415,23 +2415,23 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/logo-packs/core/BobsBurgers/Bob.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1324.5399999999997,
-      "pointsAgainst": 1247.7799999999997,
-      "espnWins": 7,
+      "pointsFor": 1461.0399999999997,
+      "pointsAgainst": 1315.0799999999997,
+      "espnWins": 8,
       "espnLosses": 6,
       "espnTies": 0,
-      "playoffSeed": 7,
-      "waiverClaims": 19,
-      "freeAgentAdds": 9,
-      "wireAdds": 28,
-      "gamesPlayed": 13,
-      "regularWins": 7,
+      "playoffSeed": 6,
+      "waiverClaims": 20,
+      "freeAgentAdds": 10,
+      "wireAdds": 30,
+      "gamesPlayed": 14,
+      "regularWins": 8,
       "regularTies": 0,
       "regularLosses": 6,
-      "regularSeasonEarnings": 13.14,
+      "regularSeasonEarnings": 15.01,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 13.14
+      "totalEarnings": 15.01
     },
     {
       "espnTeamId": 2,
@@ -2439,23 +2439,23 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/ffl/images/default_logos/19.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1444.3,
-      "pointsAgainst": 1250.3600000000001,
-      "espnWins": 10,
+      "pointsFor": 1568.1799999999998,
+      "pointsAgainst": 1367.42,
+      "espnWins": 11,
       "espnLosses": 3,
       "espnTies": 0,
       "playoffSeed": 2,
-      "waiverClaims": 12,
-      "freeAgentAdds": 15,
-      "wireAdds": 27,
-      "gamesPlayed": 13,
-      "regularWins": 10,
+      "waiverClaims": 13,
+      "freeAgentAdds": 17,
+      "wireAdds": 30,
+      "gamesPlayed": 14,
+      "regularWins": 11,
       "regularTies": 0,
       "regularLosses": 3,
-      "regularSeasonEarnings": 18.75,
+      "regularSeasonEarnings": 20.62,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 18.75
+      "totalEarnings": 20.62
     },
     {
       "espnTeamId": 3,
@@ -2463,19 +2463,19 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/logo-packs/core/StadiumFoods-ESPN/stadium-foods_cheeseburger.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1352.9599999999998,
-      "pointsAgainst": 1315.38,
+      "pointsFor": 1443.6399999999999,
+      "pointsAgainst": 1408.1200000000001,
       "espnWins": 7,
-      "espnLosses": 6,
+      "espnLosses": 7,
       "espnTies": 0,
-      "playoffSeed": 6,
+      "playoffSeed": 8,
       "waiverClaims": 3,
-      "freeAgentAdds": 4,
-      "wireAdds": 7,
-      "gamesPlayed": 13,
+      "freeAgentAdds": 5,
+      "wireAdds": 8,
+      "gamesPlayed": 14,
       "regularWins": 7,
       "regularTies": 0,
-      "regularLosses": 6,
+      "regularLosses": 7,
       "regularSeasonEarnings": 13.12,
       "finalPlace": null,
       "playoffPrize": 0,
@@ -2487,19 +2487,19 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/logo-packs/ffl/AtTheStadium-RobbHarskamp/At_The_Stadium_01.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1143.3799999999999,
-      "pointsAgainst": 1321.1600000000003,
+      "pointsFor": 1210.6799999999998,
+      "pointsAgainst": 1457.6600000000003,
       "espnWins": 5,
-      "espnLosses": 8,
+      "espnLosses": 9,
       "espnTies": 0,
       "playoffSeed": 14,
       "waiverClaims": 2,
       "freeAgentAdds": 0,
       "wireAdds": 2,
-      "gamesPlayed": 13,
+      "gamesPlayed": 14,
       "regularWins": 5,
       "regularTies": 0,
-      "regularLosses": 8,
+      "regularLosses": 9,
       "regularSeasonEarnings": 9.37,
       "finalPlace": null,
       "playoffPrize": 0,
@@ -2511,23 +2511,23 @@
       "active": true,
       "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/954d2ec0-8c6e-11f0-afb5-e14f006a2a34",
       "logoType": "CUSTOM_UPLOAD",
-      "pointsFor": 1542.08,
-      "pointsAgainst": 1270.86,
-      "espnWins": 11,
+      "pointsFor": 1642.36,
+      "pointsAgainst": 1367.84,
+      "espnWins": 12,
       "espnLosses": 2,
       "espnTies": 0,
       "playoffSeed": 1,
       "waiverClaims": 10,
-      "freeAgentAdds": 12,
-      "wireAdds": 22,
-      "gamesPlayed": 13,
-      "regularWins": 11,
+      "freeAgentAdds": 13,
+      "wireAdds": 23,
+      "gamesPlayed": 14,
+      "regularWins": 12,
       "regularTies": 0,
       "regularLosses": 2,
-      "regularSeasonEarnings": 20.63,
+      "regularSeasonEarnings": 22.5,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 20.63
+      "totalEarnings": 22.5
     },
     {
       "espnTeamId": 6,
@@ -2535,19 +2535,19 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/logo-packs/ffl/AtTheStadium-RobbHarskamp/At_The_Stadium_09.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1225.6,
-      "pointsAgainst": 1313.34,
+      "pointsFor": 1342.6599999999999,
+      "pointsAgainst": 1437.2199999999998,
       "espnWins": 5,
-      "espnLosses": 8,
+      "espnLosses": 9,
       "espnTies": 0,
       "playoffSeed": 13,
       "waiverClaims": 0,
-      "freeAgentAdds": 6,
-      "wireAdds": 6,
-      "gamesPlayed": 13,
+      "freeAgentAdds": 7,
+      "wireAdds": 7,
+      "gamesPlayed": 14,
       "regularWins": 5,
       "regularTies": 0,
-      "regularLosses": 8,
+      "regularLosses": 9,
       "regularSeasonEarnings": 9.38,
       "finalPlace": null,
       "playoffPrize": 0,
@@ -2559,19 +2559,19 @@
       "active": true,
       "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/504e37f0-7ee5-11f1-b80e-15498269b8f1",
       "logoType": "CUSTOM_UPLOAD",
-      "pointsFor": 1243.4,
-      "pointsAgainst": 1408.9599999999998,
+      "pointsFor": 1340.38,
+      "pointsAgainst": 1509.2399999999998,
       "espnWins": 6,
-      "espnLosses": 7,
+      "espnLosses": 8,
       "espnTies": 0,
       "playoffSeed": 12,
       "waiverClaims": 4,
       "freeAgentAdds": 9,
       "wireAdds": 13,
-      "gamesPlayed": 13,
+      "gamesPlayed": 14,
       "regularWins": 6,
       "regularTies": 0,
-      "regularLosses": 7,
+      "regularLosses": 8,
       "regularSeasonEarnings": 11.25,
       "finalPlace": null,
       "playoffPrize": 0,
@@ -2583,23 +2583,23 @@
       "active": true,
       "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/a16611c0-9d0e-11f1-b987-2730e362696d",
       "logoType": "CUSTOM_UPLOAD",
-      "pointsFor": 1124.1200000000001,
-      "pointsAgainst": 1417.3799999999999,
-      "espnWins": 1,
+      "pointsFor": 1241.7600000000002,
+      "pointsAgainst": 1520.58,
+      "espnWins": 2,
       "espnLosses": 12,
       "espnTies": 0,
       "playoffSeed": 16,
       "waiverClaims": 1,
       "freeAgentAdds": 6,
       "wireAdds": 7,
-      "gamesPlayed": 13,
-      "regularWins": 1,
+      "gamesPlayed": 14,
+      "regularWins": 2,
       "regularTies": 0,
       "regularLosses": 12,
-      "regularSeasonEarnings": 1.87,
+      "regularSeasonEarnings": 3.74,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 1.87
+      "totalEarnings": 3.74
     },
     {
       "espnTeamId": 9,
@@ -2607,19 +2607,19 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/logo-packs/ffl/1stStringAllStars-SportsManias-WR/sutton-01.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1387.7799999999997,
-      "pointsAgainst": 1344.4999999999998,
+      "pointsFor": 1499.4399999999998,
+      "pointsAgainst": 1481.5999999999997,
       "espnWins": 6,
-      "espnLosses": 7,
+      "espnLosses": 8,
       "espnTies": 0,
       "playoffSeed": 10,
-      "waiverClaims": 13,
-      "freeAgentAdds": 18,
-      "wireAdds": 31,
-      "gamesPlayed": 13,
+      "waiverClaims": 14,
+      "freeAgentAdds": 19,
+      "wireAdds": 33,
+      "gamesPlayed": 14,
       "regularWins": 6,
       "regularTies": 0,
-      "regularLosses": 7,
+      "regularLosses": 8,
       "regularSeasonEarnings": 11.26,
       "finalPlace": null,
       "playoffPrize": 0,
@@ -2631,19 +2631,19 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/logo-packs/ffl/Blockparty-RobbHars/blockplayers-01.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1318.46,
-      "pointsAgainst": 1346.78,
+      "pointsFor": 1391.64,
+      "pointsAgainst": 1469.34,
       "espnWins": 6,
-      "espnLosses": 7,
+      "espnLosses": 8,
       "espnTies": 0,
       "playoffSeed": 11,
       "waiverClaims": 7,
-      "freeAgentAdds": 22,
-      "wireAdds": 29,
-      "gamesPlayed": 13,
+      "freeAgentAdds": 23,
+      "wireAdds": 30,
+      "gamesPlayed": 14,
       "regularWins": 6,
       "regularTies": 0,
-      "regularLosses": 7,
+      "regularLosses": 8,
       "regularSeasonEarnings": 11.26,
       "finalPlace": null,
       "playoffPrize": 0,
@@ -2655,23 +2655,23 @@
       "active": true,
       "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/23109f90-7be3-11f0-9d0e-d3c969c03a65",
       "logoType": "CUSTOM_UPLOAD",
-      "pointsFor": 1212.6799999999998,
-      "pointsAgainst": 1262.7799999999997,
-      "espnWins": 7,
+      "pointsFor": 1305.4199999999998,
+      "pointsAgainst": 1353.4599999999998,
+      "espnWins": 8,
       "espnLosses": 6,
       "espnTies": 0,
-      "playoffSeed": 9,
-      "waiverClaims": 11,
-      "freeAgentAdds": 12,
-      "wireAdds": 23,
-      "gamesPlayed": 13,
-      "regularWins": 7,
+      "playoffSeed": 7,
+      "waiverClaims": 13,
+      "freeAgentAdds": 14,
+      "wireAdds": 27,
+      "gamesPlayed": 14,
+      "regularWins": 8,
       "regularTies": 0,
       "regularLosses": 6,
-      "regularSeasonEarnings": 13.13,
+      "regularSeasonEarnings": 15,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 13.13
+      "totalEarnings": 15
     },
     {
       "espnTeamId": 12,
@@ -2679,23 +2679,23 @@
       "active": true,
       "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/b3e8fd30-9828-11f0-90f7-112fa0f42e74",
       "logoType": "CUSTOM_UPLOAD",
-      "pointsFor": 1474.2,
-      "pointsAgainst": 1390.74,
-      "espnWins": 7,
+      "pointsFor": 1588.64,
+      "pointsAgainst": 1463.9,
+      "espnWins": 8,
       "espnLosses": 6,
       "espnTies": 0,
       "playoffSeed": 4,
-      "waiverClaims": 16,
-      "freeAgentAdds": 22,
-      "wireAdds": 38,
-      "gamesPlayed": 13,
-      "regularWins": 7,
+      "waiverClaims": 17,
+      "freeAgentAdds": 26,
+      "wireAdds": 43,
+      "gamesPlayed": 14,
+      "regularWins": 8,
       "regularTies": 0,
       "regularLosses": 6,
-      "regularSeasonEarnings": 13.13,
+      "regularSeasonEarnings": 15,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 13.13
+      "totalEarnings": 15
     },
     {
       "espnTeamId": 13,
@@ -2703,23 +2703,23 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/logo-packs/core/DIS_Avengers_EndGame/DIS_Avengers_EndGame_Thanos.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1409.8399999999997,
-      "pointsAgainst": 1355.02,
-      "espnWins": 8,
+      "pointsFor": 1532.3999999999996,
+      "pointsAgainst": 1428.2,
+      "espnWins": 9,
       "espnLosses": 5,
       "espnTies": 0,
       "playoffSeed": 3,
-      "waiverClaims": 9,
-      "freeAgentAdds": 11,
-      "wireAdds": 20,
-      "gamesPlayed": 13,
-      "regularWins": 8,
+      "waiverClaims": 10,
+      "freeAgentAdds": 12,
+      "wireAdds": 22,
+      "gamesPlayed": 14,
+      "regularWins": 9,
       "regularTies": 0,
       "regularLosses": 5,
-      "regularSeasonEarnings": 15,
+      "regularSeasonEarnings": 16.87,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 15
+      "totalEarnings": 16.87
     },
     {
       "espnTeamId": 14,
@@ -2727,23 +2727,23 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/ffl/images/default_logos/12.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1414.58,
-      "pointsAgainst": 1333.96,
-      "espnWins": 7,
+      "pointsFor": 1551.6799999999998,
+      "pointsAgainst": 1445.6200000000001,
+      "espnWins": 8,
       "espnLosses": 6,
       "espnTies": 0,
       "playoffSeed": 5,
-      "waiverClaims": 12,
-      "freeAgentAdds": 20,
-      "wireAdds": 32,
-      "gamesPlayed": 13,
-      "regularWins": 7,
+      "waiverClaims": 14,
+      "freeAgentAdds": 21,
+      "wireAdds": 35,
+      "gamesPlayed": 14,
+      "regularWins": 8,
       "regularTies": 0,
       "regularLosses": 6,
-      "regularSeasonEarnings": 13.13,
+      "regularSeasonEarnings": 15,
       "finalPlace": null,
       "playoffPrize": 0,
-      "totalEarnings": 13.13
+      "totalEarnings": 15
     },
     {
       "espnTeamId": 15,
@@ -2751,19 +2751,19 @@
       "active": true,
       "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/f9e985f0-9c25-11f1-a12e-9f0d745a1019",
       "logoType": "CUSTOM_UPLOAD",
-      "pointsFor": 1288.4199999999998,
-      "pointsAgainst": 1234.2,
+      "pointsFor": 1361.58,
+      "pointsAgainst": 1348.64,
       "espnWins": 7,
-      "espnLosses": 6,
+      "espnLosses": 7,
       "espnTies": 0,
-      "playoffSeed": 8,
+      "playoffSeed": 9,
       "waiverClaims": 6,
-      "freeAgentAdds": 11,
-      "wireAdds": 17,
-      "gamesPlayed": 13,
+      "freeAgentAdds": 12,
+      "wireAdds": 18,
+      "gamesPlayed": 14,
       "regularWins": 7,
       "regularTies": 0,
-      "regularLosses": 6,
+      "regularLosses": 7,
       "regularSeasonEarnings": 13.12,
       "finalPlace": null,
       "playoffPrize": 0,
@@ -2775,19 +2775,19 @@
       "active": true,
       "logo": "https://g.espncdn.com/lm-static/ffl/images/default_logos/20.svg",
       "logoType": "VECTOR",
-      "pointsFor": 1296.9600000000003,
-      "pointsAgainst": 1390.1000000000004,
+      "pointsFor": 1400.1600000000003,
+      "pointsAgainst": 1507.7400000000005,
       "espnWins": 4,
-      "espnLosses": 9,
+      "espnLosses": 10,
       "espnTies": 0,
       "playoffSeed": 15,
       "waiverClaims": 7,
       "freeAgentAdds": 16,
       "wireAdds": 23,
-      "gamesPlayed": 13,
+      "gamesPlayed": 14,
       "regularWins": 4,
       "regularTies": 0,
-      "regularLosses": 9,
+      "regularLosses": 10,
       "regularSeasonEarnings": 7.5,
       "finalPlace": null,
       "playoffPrize": 0,
@@ -2903,37 +2903,44 @@
     "teamTotals": [
       {
         "teamId": 15,
-        "received": 191.92,
-        "sent": 115.5,
-        "net": 76.42,
+        "received": 228.98,
+        "sent": 152.5,
+        "net": 76.48,
         "tradeCount": 3
       },
       {
         "teamId": 10,
-        "received": 186.4,
-        "sent": 110.5,
-        "net": 75.9,
+        "received": 200.7,
+        "sent": 142.5,
+        "net": 58.2,
         "tradeCount": 3
       },
       {
         "teamId": 6,
-        "received": 27,
+        "received": 50.4,
         "sent": 0,
-        "net": 27,
+        "net": 50.4,
         "tradeCount": 1
       },
       {
         "teamId": 7,
-        "received": 24.5,
-        "sent": 0,
-        "net": 24.5,
+        "received": 57.3,
+        "sent": 7,
+        "net": 50.3,
         "tradeCount": 1
       },
       {
+        "teamId": 13,
+        "received": 104.1,
+        "sent": 87.08,
+        "net": 17.02,
+        "tradeCount": 2
+      },
+      {
         "teamId": 12,
-        "received": 119.9,
-        "sent": 99,
-        "net": 20.9,
+        "received": 150.9,
+        "sent": 147.6,
+        "net": 3.3,
         "tradeCount": 1
       },
       {
@@ -2972,45 +2979,38 @@
         "tradeCount": 0
       },
       {
-        "teamId": 13,
-        "received": 62.1,
-        "sent": 72.82,
-        "net": -10.72,
-        "tradeCount": 2
+        "teamId": 11,
+        "received": 147.6,
+        "sent": 150.9,
+        "net": -3.3,
+        "tradeCount": 1
       },
       {
         "teamId": 5,
-        "received": 77.1,
-        "sent": 94,
-        "net": -16.9,
+        "received": 93.6,
+        "sent": 101.1,
+        "net": -7.5,
         "tradeCount": 1
       },
       {
-        "teamId": 11,
-        "received": 99,
-        "sent": 119.9,
-        "net": -20.9,
-        "tradeCount": 1
+        "teamId": 9,
+        "received": 231.7,
+        "sent": 292.5,
+        "net": -60.8,
+        "tradeCount": 3
       },
       {
         "teamId": 2,
-        "received": 117,
-        "sent": 139.6,
-        "net": -22.6,
+        "received": 124,
+        "sent": 202.1,
+        "net": -78.1,
         "tradeCount": 3
       },
       {
         "teamId": 1,
-        "received": 8.4,
-        "sent": 79.6,
-        "net": -71.2,
-        "tradeCount": 3
-      },
-      {
-        "teamId": 9,
-        "received": 193.5,
-        "sent": 275.9,
-        "net": -82.4,
+        "received": 10.4,
+        "sent": 116.4,
+        "net": -106,
         "tradeCount": 3
       }
     ],
@@ -3024,35 +3024,35 @@
             "playerName": "Brock Bowers",
             "fromTeamId": 7,
             "toTeamId": 2,
-            "points": 0
+            "points": 7
           },
           {
             "playerId": 4361050,
             "playerName": "Isaiah Likely",
             "fromTeamId": 2,
             "toTeamId": 7,
-            "points": 17.2
+            "points": 34.3
           },
           {
             "playerId": 4608686,
             "playerName": "Kyle Monangai",
             "fromTeamId": 2,
             "toTeamId": 7,
-            "points": 7.3
+            "points": 23
           }
         ],
         "sides": [
           {
             "teamId": 7,
-            "received": 24.5,
-            "sent": 0,
-            "net": 24.5
+            "received": 57.3,
+            "sent": 7,
+            "net": 50.3
           },
           {
             "teamId": 2,
-            "received": 0,
-            "sent": 24.5,
-            "net": -24.5
+            "received": 7,
+            "sent": 57.3,
+            "net": -50.3
           }
         ]
       },
@@ -3065,28 +3065,28 @@
             "playerName": "Zay Flowers",
             "fromTeamId": 15,
             "toTeamId": 13,
-            "points": 0
+            "points": 16.8
           },
           {
             "playerId": 4432577,
             "playerName": "C.J. Stroud",
             "fromTeamId": 13,
             "toTeamId": 15,
-            "points": 12.82
+            "points": 27.08
           }
         ],
         "sides": [
           {
             "teamId": 15,
-            "received": 12.82,
-            "sent": 0,
-            "net": 12.82
+            "received": 27.08,
+            "sent": 16.8,
+            "net": 10.28
           },
           {
             "teamId": 13,
-            "received": 0,
-            "sent": 12.82,
-            "net": -12.82
+            "received": 16.8,
+            "sent": 27.08,
+            "net": -10.28
           }
         ]
       },
@@ -3099,21 +3099,21 @@
             "playerName": "Matthew Golden",
             "fromTeamId": 1,
             "toTeamId": 6,
-            "points": 27
+            "points": 50.4
           }
         ],
         "sides": [
           {
             "teamId": 1,
             "received": 0,
-            "sent": 27,
-            "net": -27
+            "sent": 50.4,
+            "net": -50.4
           },
           {
             "teamId": 6,
-            "received": 27,
+            "received": 50.4,
             "sent": 0,
-            "net": 27
+            "net": 50.4
           }
         ]
       },
@@ -3133,7 +3133,7 @@
             "playerName": "James Cook III",
             "fromTeamId": 2,
             "toTeamId": 13,
-            "points": 48.5
+            "points": 73.7
           },
           {
             "playerId": 4241389,
@@ -3147,14 +3147,14 @@
           {
             "teamId": 2,
             "received": 60,
-            "sent": 62.1,
-            "net": -2.1
+            "sent": 87.3,
+            "net": -27.3
           },
           {
             "teamId": 13,
-            "received": 62.1,
+            "received": 87.3,
             "sent": 60,
-            "net": 2.1
+            "net": 27.3
           }
         ]
       },
@@ -3167,21 +3167,21 @@
             "playerName": "J.K. Dobbins",
             "fromTeamId": 1,
             "toTeamId": 15,
-            "points": 0
+            "points": 10.7
           }
         ],
         "sides": [
           {
             "teamId": 1,
             "received": 0,
-            "sent": 0,
-            "net": 0
+            "sent": 10.7,
+            "net": -10.7
           },
           {
             "teamId": 15,
-            "received": 0,
+            "received": 10.7,
             "sent": 0,
-            "net": 0
+            "net": 10.7
           }
         ]
       },
@@ -3194,42 +3194,42 @@
             "playerName": "Juwan Johnson",
             "fromTeamId": 12,
             "toTeamId": 11,
-            "points": 15
+            "points": 25
           },
           {
             "playerId": 4430878,
             "playerName": "Jaxon Smith-Njigba",
             "fromTeamId": 12,
             "toTeamId": 11,
-            "points": 84
+            "points": 122.6
           },
           {
             "playerId": 3040151,
             "playerName": "George Kittle",
             "fromTeamId": 11,
             "toTeamId": 12,
-            "points": 60.9
+            "points": 70.4
           },
           {
             "playerId": 4242335,
             "playerName": "Jonathan Taylor",
             "fromTeamId": 11,
             "toTeamId": 12,
-            "points": 59
+            "points": 80.5
           }
         ],
         "sides": [
           {
             "teamId": 12,
-            "received": 119.9,
-            "sent": 99,
-            "net": 20.9
+            "received": 150.9,
+            "sent": 147.6,
+            "net": 3.3
           },
           {
             "teamId": 11,
-            "received": 99,
-            "sent": 119.9,
-            "net": -20.9
+            "received": 147.6,
+            "sent": 150.9,
+            "net": -3.3
           }
         ]
       },
@@ -3242,28 +3242,28 @@
             "playerName": "Josh Downs",
             "fromTeamId": 1,
             "toTeamId": 10,
-            "points": 52.6
+            "points": 55.3
           },
           {
             "playerId": 4635008,
             "playerName": "Keon Coleman",
             "fromTeamId": 10,
             "toTeamId": 1,
-            "points": 8.4
+            "points": 10.4
           }
         ],
         "sides": [
           {
             "teamId": 1,
-            "received": 8.4,
-            "sent": 52.6,
-            "net": -44.2
+            "received": 10.4,
+            "sent": 55.3,
+            "net": -44.9
           },
           {
             "teamId": 10,
-            "received": 52.6,
-            "sent": 8.4,
-            "net": 44.2
+            "received": 55.3,
+            "sent": 10.4,
+            "net": 44.9
           }
         ]
       },
@@ -3276,28 +3276,28 @@
             "playerName": "Christian McCaffrey",
             "fromTeamId": 9,
             "toTeamId": 15,
-            "points": 179.1
+            "points": 191.2
           },
           {
             "playerId": 4374302,
             "playerName": "Amon-Ra St. Brown",
             "fromTeamId": 15,
             "toTeamId": 9,
-            "points": 115.5
+            "points": 135.7
           }
         ],
         "sides": [
           {
             "teamId": 9,
-            "received": 115.5,
-            "sent": 179.1,
-            "net": -63.6
+            "received": 135.7,
+            "sent": 191.2,
+            "net": -55.5
           },
           {
             "teamId": 15,
-            "received": 179.1,
-            "sent": 115.5,
-            "net": 63.6
+            "received": 191.2,
+            "sent": 135.7,
+            "net": 55.5
           }
         ]
       },
@@ -3310,28 +3310,28 @@
             "playerName": "Courtland Sutton",
             "fromTeamId": 9,
             "toTeamId": 10,
-            "points": 39.8
+            "points": 44.3
           },
           {
             "playerId": 2973405,
             "playerName": "Kalif Raymond",
             "fromTeamId": 10,
             "toTeamId": 9,
-            "points": 25
+            "points": 38.5
           }
         ],
         "sides": [
           {
             "teamId": 9,
-            "received": 25,
-            "sent": 39.8,
-            "net": -14.8
+            "received": 38.5,
+            "sent": 44.3,
+            "net": -5.8
           },
           {
             "teamId": 10,
-            "received": 39.8,
-            "sent": 25,
-            "net": 14.8
+            "received": 44.3,
+            "sent": 38.5,
+            "net": 5.8
           }
         ]
       },
@@ -3344,28 +3344,28 @@
             "playerName": "Garrett Wilson",
             "fromTeamId": 5,
             "toTeamId": 10,
-            "points": 94
+            "points": 101.1
           },
           {
             "playerId": 3915416,
             "playerName": "DJ Moore",
             "fromTeamId": 10,
             "toTeamId": 5,
-            "points": 77.1
+            "points": 93.6
           }
         ],
         "sides": [
           {
             "teamId": 5,
-            "received": 77.1,
-            "sent": 94,
-            "net": -16.9
+            "received": 93.6,
+            "sent": 101.1,
+            "net": -7.5
           },
           {
             "teamId": 10,
-            "received": 94,
-            "sent": 77.1,
-            "net": 16.9
+            "received": 101.1,
+            "sent": 93.6,
+            "net": 7.5
           }
         ]
       },
@@ -3378,7 +3378,7 @@
             "playerName": "Courtland Sutton",
             "fromTeamId": 2,
             "toTeamId": 9,
-            "points": 53
+            "points": 57.5
           },
           {
             "playerId": 3116165,
@@ -3392,14 +3392,14 @@
           {
             "teamId": 2,
             "received": 57,
-            "sent": 53,
-            "net": 4
+            "sent": 57.5,
+            "net": -0.5
           },
           {
             "teamId": 9,
-            "received": 53,
+            "received": 57.5,
             "sent": 57,
-            "net": -4
+            "net": 0.5
           }
         ]
       }
@@ -3408,10 +3408,10 @@
   "waivers": {
     "source": "espn",
     "available": true,
-    "totalClaims": 132,
-    "totalFreeAgentAdds": 193,
-    "totalAdds": 325,
-    "lastProcessedAt": 1796717613263
+    "totalClaims": 141,
+    "totalFreeAgentAdds": 210,
+    "totalAdds": 351,
+    "lastProcessedAt": 1797323041508
   },
   "history": {
     "wireAdds": {
