@@ -4,7 +4,7 @@
     "syncMode": "live-espn",
     "espnLive": true,
     "schemaVersion": 7,
-    "syncedAt": "2026-12-16T07:23:32.537Z"
+    "syncedAt": "2026-12-22T20:51:05.426Z"
   },
   "season": {
     "label": "2026",
@@ -33,9 +33,9 @@
       "espnLosses": 6,
       "espnTies": 0,
       "playoffSeed": 6,
-      "waiverClaims": 20,
-      "freeAgentAdds": 10,
-      "wireAdds": 30
+      "waiverClaims": 22,
+      "freeAgentAdds": 11,
+      "wireAdds": 33
     },
     {
       "espnTeamId": 2,
@@ -49,9 +49,9 @@
       "espnLosses": 3,
       "espnTies": 0,
       "playoffSeed": 2,
-      "waiverClaims": 13,
-      "freeAgentAdds": 17,
-      "wireAdds": 30
+      "waiverClaims": 14,
+      "freeAgentAdds": 18,
+      "wireAdds": 32
     },
     {
       "espnTeamId": 3,
@@ -66,8 +66,8 @@
       "espnTies": 0,
       "playoffSeed": 8,
       "waiverClaims": 3,
-      "freeAgentAdds": 5,
-      "wireAdds": 8
+      "freeAgentAdds": 6,
+      "wireAdds": 9
     },
     {
       "espnTeamId": 4,
@@ -98,8 +98,8 @@
       "espnTies": 0,
       "playoffSeed": 1,
       "waiverClaims": 10,
-      "freeAgentAdds": 13,
-      "wireAdds": 23
+      "freeAgentAdds": 14,
+      "wireAdds": 24
     },
     {
       "espnTeamId": 6,
@@ -183,10 +183,10 @@
     },
     {
       "espnTeamId": 11,
-      "team": "It was a G.I. Jane joke",
+      "team": "uck Gabe",
       "active": true,
-      "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/23109f90-7be3-11f0-9d0e-d3c969c03a65",
-      "logoType": "CUSTOM_UPLOAD",
+      "logo": "https://g.espncdn.com/lm-static/logo-packs/ffl/HelmetAlphabet-ESPN/Helmet-F.svg",
+      "logoType": "VECTOR",
       "pointsFor": 1305.4199999999998,
       "pointsAgainst": 1353.4599999999998,
       "espnWins": 8,
@@ -194,8 +194,8 @@
       "espnTies": 0,
       "playoffSeed": 7,
       "waiverClaims": 13,
-      "freeAgentAdds": 14,
-      "wireAdds": 27
+      "freeAgentAdds": 16,
+      "wireAdds": 29
     },
     {
       "espnTeamId": 12,
@@ -209,9 +209,9 @@
       "espnLosses": 6,
       "espnTies": 0,
       "playoffSeed": 4,
-      "waiverClaims": 17,
-      "freeAgentAdds": 26,
-      "wireAdds": 43
+      "waiverClaims": 18,
+      "freeAgentAdds": 27,
+      "wireAdds": 45
     },
     {
       "espnTeamId": 13,
@@ -225,9 +225,9 @@
       "espnLosses": 5,
       "espnTies": 0,
       "playoffSeed": 3,
-      "waiverClaims": 10,
-      "freeAgentAdds": 12,
-      "wireAdds": 22
+      "waiverClaims": 11,
+      "freeAgentAdds": 13,
+      "wireAdds": 24
     },
     {
       "espnTeamId": 14,
@@ -242,8 +242,8 @@
       "espnTies": 0,
       "playoffSeed": 5,
       "waiverClaims": 14,
-      "freeAgentAdds": 21,
-      "wireAdds": 35
+      "freeAgentAdds": 22,
+      "wireAdds": 36
     },
     {
       "espnTeamId": 15,
@@ -380,7 +380,7 @@
       "game": 6,
       "awayTeamId": 11,
       "homeTeamId": 5,
-      "awayTeam": "It was a G.I. Jane joke",
+      "awayTeam": "uck Gabe",
       "homeTeam": "Hot Dog U Bean Eaters",
       "awayScore": 100.96,
       "homeScore": 123.8,
@@ -514,12 +514,12 @@
       "awayTeamId": 8,
       "homeTeamId": 11,
       "awayTeam": "Autism Speaks",
-      "homeTeam": "It was a G.I. Jane joke",
+      "homeTeam": "uck Gabe",
       "awayScore": 113.36,
       "homeScore": 115.72,
       "awayWon": false,
       "homeWon": true,
-      "winner": "It was a G.I. Jane joke",
+      "winner": "uck Gabe",
       "winnerTeamId": 11,
       "tied": false,
       "scheduledShare": 1.875,
@@ -646,13 +646,13 @@
       "game": 4,
       "awayTeamId": 11,
       "homeTeamId": 16,
-      "awayTeam": "It was a G.I. Jane joke",
+      "awayTeam": "uck Gabe",
       "homeTeam": "Big Hog Gabe",
       "awayScore": 118.96,
       "homeScore": 90.78,
       "awayWon": true,
       "homeWon": false,
-      "winner": "It was a G.I. Jane joke",
+      "winner": "uck Gabe",
       "winnerTeamId": 11,
       "tied": false,
       "scheduledShare": 1.875,
@@ -780,7 +780,7 @@
       "awayTeamId": 7,
       "homeTeamId": 11,
       "awayTeam": "Futbol Experts",
-      "homeTeam": "It was a G.I. Jane joke",
+      "homeTeam": "uck Gabe",
       "awayScore": 108.74,
       "homeScore": 95.42,
       "awayWon": true,
@@ -912,13 +912,13 @@
       "game": 2,
       "awayTeamId": 11,
       "homeTeamId": 15,
-      "awayTeam": "It was a G.I. Jane joke",
+      "awayTeam": "uck Gabe",
       "homeTeam": "wupwtw",
       "awayScore": 81,
       "homeScore": 77.12,
       "awayWon": true,
       "homeWon": false,
-      "winner": "It was a G.I. Jane joke",
+      "winner": "uck Gabe",
       "winnerTeamId": 11,
       "tied": false,
       "scheduledShare": 1.875,
@@ -1045,13 +1045,13 @@
       "game": 1,
       "awayTeamId": 11,
       "homeTeamId": 9,
-      "awayTeam": "It was a G.I. Jane joke",
+      "awayTeam": "uck Gabe",
       "homeTeam": "Courtland Sutton",
       "awayScore": 100.9,
       "homeScore": 79.7,
       "awayWon": true,
       "homeWon": false,
-      "winner": "It was a G.I. Jane joke",
+      "winner": "uck Gabe",
       "winnerTeamId": 11,
       "tied": false,
       "scheduledShare": 1.875,
@@ -1217,7 +1217,7 @@
       "awayTeamId": 10,
       "homeTeamId": 11,
       "awayTeam": "Tung Tung Shakir",
-      "homeTeam": "It was a G.I. Jane joke",
+      "homeTeam": "uck Gabe",
       "awayScore": 99.38,
       "homeScore": 68.08,
       "awayWon": true,
@@ -1387,13 +1387,13 @@
       "game": 3,
       "awayTeamId": 11,
       "homeTeamId": 6,
-      "awayTeam": "It was a G.I. Jane joke",
+      "awayTeam": "uck Gabe",
       "homeTeam": "Ball Fondilers ",
       "awayScore": 105.96,
       "homeScore": 83.38,
       "awayWon": true,
       "homeWon": false,
-      "winner": "It was a G.I. Jane joke",
+      "winner": "uck Gabe",
       "winnerTeamId": 11,
       "tied": false,
       "scheduledShare": 1.875,
@@ -1559,7 +1559,7 @@
       "awayTeamId": 1,
       "homeTeamId": 11,
       "awayTeam": "Olave Rodrigo",
-      "homeTeam": "It was a G.I. Jane joke",
+      "homeTeam": "uck Gabe",
       "awayScore": 99.42,
       "homeScore": 94.56,
       "awayWon": true,
@@ -1729,7 +1729,7 @@
       "game": 5,
       "awayTeamId": 11,
       "homeTeamId": 14,
-      "awayTeam": "It was a G.I. Jane joke",
+      "awayTeam": "uck Gabe",
       "homeTeam": "Free Rashee Rice",
       "awayScore": 88.34,
       "homeScore": 148.68,
@@ -1901,12 +1901,12 @@
       "awayTeamId": 4,
       "homeTeamId": 11,
       "awayTeam": "Big Chungus",
-      "homeTeam": "It was a G.I. Jane joke",
+      "homeTeam": "uck Gabe",
       "awayScore": 60.3,
       "homeScore": 81.66,
       "awayWon": false,
       "homeWon": true,
-      "winner": "It was a G.I. Jane joke",
+      "winner": "uck Gabe",
       "winnerTeamId": 11,
       "tied": false,
       "scheduledShare": 1.875,
@@ -2071,7 +2071,7 @@
       "game": 7,
       "awayTeamId": 11,
       "homeTeamId": 2,
-      "awayTeam": "It was a G.I. Jane joke",
+      "awayTeam": "uck Gabe",
       "homeTeam": "Big Body Newms",
       "awayScore": 89.74,
       "homeScore": 112.32,
@@ -2243,12 +2243,12 @@
       "awayTeamId": 13,
       "homeTeamId": 11,
       "awayTeam": "Hawk2Allah",
-      "homeTeam": "It was a G.I. Jane joke",
+      "homeTeam": "uck Gabe",
       "awayScore": 65.8,
       "homeScore": 71.38,
       "awayWon": false,
       "homeWon": true,
-      "winner": "It was a G.I. Jane joke",
+      "winner": "uck Gabe",
       "winnerTeamId": 11,
       "tied": false,
       "scheduledShare": 1.875,
@@ -2395,12 +2395,12 @@
       "awayTeamId": 3,
       "homeTeamId": 11,
       "awayTeam": "brazil bru h",
-      "homeTeam": "It was a G.I. Jane joke",
+      "homeTeam": "uck Gabe",
       "awayScore": 90.68,
       "homeScore": 92.74,
       "awayWon": false,
       "homeWon": true,
-      "winner": "It was a G.I. Jane joke",
+      "winner": "uck Gabe",
       "winnerTeamId": 11,
       "tied": false,
       "scheduledShare": 1.875,
@@ -2421,9 +2421,9 @@
       "espnLosses": 6,
       "espnTies": 0,
       "playoffSeed": 6,
-      "waiverClaims": 20,
-      "freeAgentAdds": 10,
-      "wireAdds": 30,
+      "waiverClaims": 22,
+      "freeAgentAdds": 11,
+      "wireAdds": 33,
       "gamesPlayed": 14,
       "regularWins": 8,
       "regularTies": 0,
@@ -2445,9 +2445,9 @@
       "espnLosses": 3,
       "espnTies": 0,
       "playoffSeed": 2,
-      "waiverClaims": 13,
-      "freeAgentAdds": 17,
-      "wireAdds": 30,
+      "waiverClaims": 14,
+      "freeAgentAdds": 18,
+      "wireAdds": 32,
       "gamesPlayed": 14,
       "regularWins": 11,
       "regularTies": 0,
@@ -2470,8 +2470,8 @@
       "espnTies": 0,
       "playoffSeed": 8,
       "waiverClaims": 3,
-      "freeAgentAdds": 5,
-      "wireAdds": 8,
+      "freeAgentAdds": 6,
+      "wireAdds": 9,
       "gamesPlayed": 14,
       "regularWins": 7,
       "regularTies": 0,
@@ -2518,8 +2518,8 @@
       "espnTies": 0,
       "playoffSeed": 1,
       "waiverClaims": 10,
-      "freeAgentAdds": 13,
-      "wireAdds": 23,
+      "freeAgentAdds": 14,
+      "wireAdds": 24,
       "gamesPlayed": 14,
       "regularWins": 12,
       "regularTies": 0,
@@ -2651,10 +2651,10 @@
     },
     {
       "espnTeamId": 11,
-      "team": "It was a G.I. Jane joke",
+      "team": "uck Gabe",
       "active": true,
-      "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/23109f90-7be3-11f0-9d0e-d3c969c03a65",
-      "logoType": "CUSTOM_UPLOAD",
+      "logo": "https://g.espncdn.com/lm-static/logo-packs/ffl/HelmetAlphabet-ESPN/Helmet-F.svg",
+      "logoType": "VECTOR",
       "pointsFor": 1305.4199999999998,
       "pointsAgainst": 1353.4599999999998,
       "espnWins": 8,
@@ -2662,8 +2662,8 @@
       "espnTies": 0,
       "playoffSeed": 7,
       "waiverClaims": 13,
-      "freeAgentAdds": 14,
-      "wireAdds": 27,
+      "freeAgentAdds": 16,
+      "wireAdds": 29,
       "gamesPlayed": 14,
       "regularWins": 8,
       "regularTies": 0,
@@ -2685,9 +2685,9 @@
       "espnLosses": 6,
       "espnTies": 0,
       "playoffSeed": 4,
-      "waiverClaims": 17,
-      "freeAgentAdds": 26,
-      "wireAdds": 43,
+      "waiverClaims": 18,
+      "freeAgentAdds": 27,
+      "wireAdds": 45,
       "gamesPlayed": 14,
       "regularWins": 8,
       "regularTies": 0,
@@ -2709,9 +2709,9 @@
       "espnLosses": 5,
       "espnTies": 0,
       "playoffSeed": 3,
-      "waiverClaims": 10,
-      "freeAgentAdds": 12,
-      "wireAdds": 22,
+      "waiverClaims": 11,
+      "freeAgentAdds": 13,
+      "wireAdds": 24,
       "gamesPlayed": 14,
       "regularWins": 9,
       "regularTies": 0,
@@ -2734,8 +2734,8 @@
       "espnTies": 0,
       "playoffSeed": 5,
       "waiverClaims": 14,
-      "freeAgentAdds": 21,
-      "wireAdds": 35,
+      "freeAgentAdds": 22,
+      "wireAdds": 36,
       "gamesPlayed": 14,
       "regularWins": 8,
       "regularTies": 0,
@@ -2903,44 +2903,51 @@
     "teamTotals": [
       {
         "teamId": 15,
-        "received": 228.98,
-        "sent": 152.5,
-        "net": 76.48,
-        "tradeCount": 3
-      },
-      {
-        "teamId": 10,
-        "received": 200.7,
-        "sent": 142.5,
-        "net": 58.2,
+        "received": 269.68,
+        "sent": 164.8,
+        "net": 104.88,
         "tradeCount": 3
       },
       {
         "teamId": 6,
-        "received": 50.4,
+        "received": 56.8,
         "sent": 0,
-        "net": 50.4,
+        "net": 56.8,
         "tradeCount": 1
       },
       {
         "teamId": 7,
-        "received": 57.3,
-        "sent": 7,
-        "net": 50.3,
+        "received": 72.7,
+        "sent": 22.5,
+        "net": 50.2,
         "tradeCount": 1
       },
       {
+        "teamId": 10,
+        "received": 220.6,
+        "sent": 185.7,
+        "net": 34.9,
+        "tradeCount": 3
+      },
+      {
         "teamId": 13,
-        "received": 104.1,
-        "sent": 87.08,
-        "net": 17.02,
+        "received": 123,
+        "sent": 99.08,
+        "net": 23.92,
         "tradeCount": 2
       },
       {
-        "teamId": 12,
-        "received": 150.9,
-        "sent": 147.6,
-        "net": 3.3,
+        "teamId": 5,
+        "received": 120.9,
+        "sent": 116.8,
+        "net": 4.1,
+        "tradeCount": 1
+      },
+      {
+        "teamId": 11,
+        "received": 171.1,
+        "sent": 169.8,
+        "net": 1.3,
         "tradeCount": 1
       },
       {
@@ -2979,38 +2986,31 @@
         "tradeCount": 0
       },
       {
-        "teamId": 11,
-        "received": 147.6,
-        "sent": 150.9,
-        "net": -3.3,
-        "tradeCount": 1
-      },
-      {
-        "teamId": 5,
-        "received": 93.6,
-        "sent": 101.1,
-        "net": -7.5,
+        "teamId": 12,
+        "received": 169.8,
+        "sent": 171.1,
+        "net": -1.3,
         "tradeCount": 1
       },
       {
         "teamId": 9,
-        "received": 231.7,
-        "sent": 292.5,
-        "net": -60.8,
+        "received": 245.8,
+        "sent": 320.3,
+        "net": -74.5,
         "tradeCount": 3
       },
       {
         "teamId": 2,
-        "received": 124,
-        "sent": 202.1,
-        "net": -78.1,
+        "received": 142.6,
+        "sent": 232.1,
+        "net": -89.5,
         "tradeCount": 3
       },
       {
         "teamId": 1,
-        "received": 10.4,
-        "sent": 116.4,
-        "net": -106,
+        "received": 20.2,
+        "sent": 131,
+        "net": -110.8,
         "tradeCount": 3
       }
     ],
@@ -3024,35 +3024,35 @@
             "playerName": "Brock Bowers",
             "fromTeamId": 7,
             "toTeamId": 2,
-            "points": 7
+            "points": 22.5
           },
           {
             "playerId": 4361050,
             "playerName": "Isaiah Likely",
             "fromTeamId": 2,
             "toTeamId": 7,
-            "points": 34.3
+            "points": 37.3
           },
           {
             "playerId": 4608686,
             "playerName": "Kyle Monangai",
             "fromTeamId": 2,
             "toTeamId": 7,
-            "points": 23
+            "points": 35.4
           }
         ],
         "sides": [
           {
             "teamId": 7,
-            "received": 57.3,
-            "sent": 7,
-            "net": 50.3
+            "received": 72.7,
+            "sent": 22.5,
+            "net": 50.2
           },
           {
             "teamId": 2,
-            "received": 7,
-            "sent": 57.3,
-            "net": -50.3
+            "received": 22.5,
+            "sent": 72.7,
+            "net": -50.2
           }
         ]
       },
@@ -3065,28 +3065,28 @@
             "playerName": "Zay Flowers",
             "fromTeamId": 15,
             "toTeamId": 13,
-            "points": 16.8
+            "points": 24.2
           },
           {
             "playerId": 4432577,
             "playerName": "C.J. Stroud",
             "fromTeamId": 13,
             "toTeamId": 15,
-            "points": 27.08
+            "points": 35.98
           }
         ],
         "sides": [
           {
             "teamId": 15,
-            "received": 27.08,
-            "sent": 16.8,
-            "net": 10.28
+            "received": 35.98,
+            "sent": 24.2,
+            "net": 11.78
           },
           {
             "teamId": 13,
-            "received": 16.8,
-            "sent": 27.08,
-            "net": -10.28
+            "received": 24.2,
+            "sent": 35.98,
+            "net": -11.78
           }
         ]
       },
@@ -3099,21 +3099,21 @@
             "playerName": "Matthew Golden",
             "fromTeamId": 1,
             "toTeamId": 6,
-            "points": 50.4
+            "points": 56.8
           }
         ],
         "sides": [
           {
             "teamId": 1,
             "received": 0,
-            "sent": 50.4,
-            "net": -50.4
+            "sent": 56.8,
+            "net": -56.8
           },
           {
             "teamId": 6,
-            "received": 50.4,
+            "received": 56.8,
             "sent": 0,
-            "net": 50.4
+            "net": 56.8
           }
         ]
       },
@@ -3133,28 +3133,28 @@
             "playerName": "James Cook III",
             "fromTeamId": 2,
             "toTeamId": 13,
-            "points": 73.7
+            "points": 85.2
           },
           {
             "playerId": 4241389,
             "playerName": "CeeDee Lamb",
             "fromTeamId": 13,
             "toTeamId": 2,
-            "points": 60
+            "points": 63.1
           }
         ],
         "sides": [
           {
             "teamId": 2,
-            "received": 60,
-            "sent": 87.3,
-            "net": -27.3
+            "received": 63.1,
+            "sent": 98.8,
+            "net": -35.7
           },
           {
             "teamId": 13,
-            "received": 87.3,
-            "sent": 60,
-            "net": 27.3
+            "received": 98.8,
+            "sent": 63.1,
+            "net": 35.7
           }
         ]
       },
@@ -3167,21 +3167,21 @@
             "playerName": "J.K. Dobbins",
             "fromTeamId": 1,
             "toTeamId": 15,
-            "points": 10.7
+            "points": 17.8
           }
         ],
         "sides": [
           {
             "teamId": 1,
             "received": 0,
-            "sent": 10.7,
-            "net": -10.7
+            "sent": 17.8,
+            "net": -17.8
           },
           {
             "teamId": 15,
-            "received": 10.7,
+            "received": 17.8,
             "sent": 0,
-            "net": 10.7
+            "net": 17.8
           }
         ]
       },
@@ -3194,42 +3194,42 @@
             "playerName": "Juwan Johnson",
             "fromTeamId": 12,
             "toTeamId": 11,
-            "points": 25
+            "points": 33.5
           },
           {
             "playerId": 4430878,
             "playerName": "Jaxon Smith-Njigba",
             "fromTeamId": 12,
             "toTeamId": 11,
-            "points": 122.6
+            "points": 137.6
           },
           {
             "playerId": 3040151,
             "playerName": "George Kittle",
             "fromTeamId": 11,
             "toTeamId": 12,
-            "points": 70.4
+            "points": 82.2
           },
           {
             "playerId": 4242335,
             "playerName": "Jonathan Taylor",
             "fromTeamId": 11,
             "toTeamId": 12,
-            "points": 80.5
+            "points": 87.6
           }
         ],
         "sides": [
           {
             "teamId": 12,
-            "received": 150.9,
-            "sent": 147.6,
-            "net": 3.3
+            "received": 169.8,
+            "sent": 171.1,
+            "net": -1.3
           },
           {
             "teamId": 11,
-            "received": 147.6,
-            "sent": 150.9,
-            "net": -3.3
+            "received": 171.1,
+            "sent": 169.8,
+            "net": 1.3
           }
         ]
       },
@@ -3242,28 +3242,28 @@
             "playerName": "Josh Downs",
             "fromTeamId": 1,
             "toTeamId": 10,
-            "points": 55.3
+            "points": 56.4
           },
           {
             "playerId": 4635008,
             "playerName": "Keon Coleman",
             "fromTeamId": 10,
             "toTeamId": 1,
-            "points": 10.4
+            "points": 20.2
           }
         ],
         "sides": [
           {
             "teamId": 1,
-            "received": 10.4,
-            "sent": 55.3,
-            "net": -44.9
+            "received": 20.2,
+            "sent": 56.4,
+            "net": -36.2
           },
           {
             "teamId": 10,
-            "received": 55.3,
-            "sent": 10.4,
-            "net": 44.9
+            "received": 56.4,
+            "sent": 20.2,
+            "net": 36.2
           }
         ]
       },
@@ -3276,28 +3276,28 @@
             "playerName": "Christian McCaffrey",
             "fromTeamId": 9,
             "toTeamId": 15,
-            "points": 191.2
+            "points": 215.9
           },
           {
             "playerId": 4374302,
             "playerName": "Amon-Ra St. Brown",
             "fromTeamId": 15,
             "toTeamId": 9,
-            "points": 135.7
+            "points": 140.6
           }
         ],
         "sides": [
           {
             "teamId": 9,
-            "received": 135.7,
-            "sent": 191.2,
-            "net": -55.5
+            "received": 140.6,
+            "sent": 215.9,
+            "net": -75.3
           },
           {
             "teamId": 15,
-            "received": 191.2,
-            "sent": 135.7,
-            "net": 55.5
+            "received": 215.9,
+            "sent": 140.6,
+            "net": 75.3
           }
         ]
       },
@@ -3310,28 +3310,28 @@
             "playerName": "Courtland Sutton",
             "fromTeamId": 9,
             "toTeamId": 10,
-            "points": 44.3
+            "points": 47.4
           },
           {
             "playerId": 2973405,
             "playerName": "Kalif Raymond",
             "fromTeamId": 10,
             "toTeamId": 9,
-            "points": 38.5
+            "points": 44.6
           }
         ],
         "sides": [
           {
             "teamId": 9,
-            "received": 38.5,
-            "sent": 44.3,
-            "net": -5.8
+            "received": 44.6,
+            "sent": 47.4,
+            "net": -2.8
           },
           {
             "teamId": 10,
-            "received": 44.3,
-            "sent": 38.5,
-            "net": 5.8
+            "received": 47.4,
+            "sent": 44.6,
+            "net": 2.8
           }
         ]
       },
@@ -3344,28 +3344,28 @@
             "playerName": "Garrett Wilson",
             "fromTeamId": 5,
             "toTeamId": 10,
-            "points": 101.1
+            "points": 116.8
           },
           {
             "playerId": 3915416,
             "playerName": "DJ Moore",
             "fromTeamId": 10,
             "toTeamId": 5,
-            "points": 93.6
+            "points": 120.9
           }
         ],
         "sides": [
           {
             "teamId": 5,
-            "received": 93.6,
-            "sent": 101.1,
-            "net": -7.5
+            "received": 120.9,
+            "sent": 116.8,
+            "net": 4.1
           },
           {
             "teamId": 10,
-            "received": 101.1,
-            "sent": 93.6,
-            "net": 7.5
+            "received": 116.8,
+            "sent": 120.9,
+            "net": -4.1
           }
         ]
       },
@@ -3378,7 +3378,7 @@
             "playerName": "Courtland Sutton",
             "fromTeamId": 2,
             "toTeamId": 9,
-            "points": 57.5
+            "points": 60.6
           },
           {
             "playerId": 3116165,
@@ -3392,14 +3392,14 @@
           {
             "teamId": 2,
             "received": 57,
-            "sent": 57.5,
-            "net": -0.5
+            "sent": 60.6,
+            "net": -3.6
           },
           {
             "teamId": 9,
-            "received": 57.5,
+            "received": 60.6,
             "sent": 57,
-            "net": 0.5
+            "net": 3.6
           }
         ]
       }
@@ -3408,10 +3408,10 @@
   "waivers": {
     "source": "espn",
     "available": true,
-    "totalClaims": 141,
-    "totalFreeAgentAdds": 210,
-    "totalAdds": 351,
-    "lastProcessedAt": 1797323041508
+    "totalClaims": 146,
+    "totalFreeAgentAdds": 219,
+    "totalAdds": 365,
+    "lastProcessedAt": 1797928965221
   },
   "history": {
     "wireAdds": {
@@ -3504,8 +3504,8 @@
             "team": "It was a G.I. Jane joke",
             "wireAdds": 13,
             "season": 2025,
-            "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/23109f90-7be3-11f0-9d0e-d3c969c03a65",
-            "logoType": "CUSTOM_UPLOAD"
+            "logo": "https://g.espncdn.com/lm-static/logo-packs/ffl/HelmetAlphabet-ESPN/Helmet-F.svg",
+            "logoType": "VECTOR"
           },
           {
             "espnTeamId": 12,
